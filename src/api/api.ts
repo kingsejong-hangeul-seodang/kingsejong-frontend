@@ -397,6 +397,7 @@ export type ContentItem = {
   kind: ContentKind
   writeMode: WriteMode
   source: string | null
+  tasteName?: string | null
   thumbnailUrl: string | null
   durationSec: number | null
   target: string | null
@@ -475,6 +476,7 @@ function isContentItem(value: unknown, stage: EngineStage): value is ContentItem
     item.writeMode === writeModes[stage] &&
     typeof item.title === 'string' &&
     (item.source === null || typeof item.source === 'string') &&
+    (item.tasteName == null || typeof item.tasteName === 'string') &&
     (stage === 'advanced'
       ? item.target === null && item.cellCount === null && item.wordCount === null
       : typeof item.target === 'string' &&

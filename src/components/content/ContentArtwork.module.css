@@ -27,6 +27,12 @@
   padding: var(--space-stack-s);
 }
 
+.image[data-flush-illustration='true'] {
+  object-fit: contain;
+  object-position: center bottom;
+  padding: calc(2 * var(--space-stack-s)) var(--space-stack-s) 0;
+}
+
 .badges {
   position: absolute;
   inset-block-start: var(--space-stack-s);

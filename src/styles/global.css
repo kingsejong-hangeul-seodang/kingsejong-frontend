@@ -159,18 +159,6 @@ a {
     width: 0;
     min-width: 0;
   }
-  #root [data-name='cards'] {
-    width: var(--page-content-width);
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
-  #root [data-name='c-card'] {
-    width: 100%;
-    overflow: hidden;
-  }
-  #root [data-name='c-card'] [data-name='c-body'] {
-    max-width: 100%;
-  }
   #root [data-name='choices']:has([data-name='choice']) {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
@@ -276,15 +264,6 @@ a {
   }
   #root [data-name='stats'] p {
     white-space: normal;
-  }
-  #root [data-name='cards'] {
-    grid-template-columns: 1fr;
-  }
-  #root [data-name='c-card'] [data-name='poster'] {
-    height: 180px;
-  }
-  #root [data-name='c-card'] [data-name='poster'] > [data-name='킹세종 얼굴'] {
-    left: calc(50% - 90px);
   }
   #root [data-name='choices']:has([data-name='choice']) {
     grid-template-columns: 1fr;
