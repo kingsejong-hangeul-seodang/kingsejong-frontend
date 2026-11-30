@@ -1,6 +1,6 @@
-import { SessionExpiredError, ApiError, studyApi } from '@/api/api'
 import { useUiText } from '@/app/useUiText'
 import { useRef, useState } from 'react'
+import { SessionExpiredError, ApiError, studyApi } from '@/api/api'
 import { navigate } from '@/app/router'
 import { homeScreen } from '@/app/learningFlow'
 import { AppBar } from '@/components/ui/AppBar'
@@ -13,6 +13,11 @@ import { useCompleteOnboarding } from './useCompleteOnboarding'
 import onboarding from './Onboarding.module.css'
 import styles from '@/styles/screens.module.css'
 
+function hasVideoThumbnail(url: string | null) {
+  const image = url?.trim()
+  return Boolean(image && !image.startsWith('/assets/figma/'))
+}
+
 export default function Taste() {
   const t = useUiText()
   const { preferences, update, notify, settingsOrigin, setSettingsOrigin, accessToken, catalog } =
@@ -20,6 +25,10 @@ export default function Taste() {
   const completeOnboarding = useCompleteOnboarding()
   const mode = !settingsOrigin && preferences.mode === 'drama' ? 'kdrama' : 'kpop'
   const { data, error, retry } = useTastes(mode)
+  const choices = data?.toSorted(
+    (first, second) =>
+      Number(hasVideoThumbnail(second.imageUrl)) - Number(hasVideoThumbnail(first.imageUrl)),
+  )
   const [choice, setChoice] = useState<number | null>(null)
   const [saving, setSaving] = useState(false)
   const pending = useRef(false)
@@ -61,22 +70,22 @@ export default function Taste() {
   }
 
   return (
-    <div className={styles.screen} data-name="taste">
+    <div className={`${styles.screen} ${onboarding.tasteScreen}`} data-name="taste">
       <AppBar
         title={t('취향 고르기')}
         onBack={() => {
           if (!saving) close(true)
         }}
       />
-      <div className={onboarding.mediaChoicePage}>
+      <div className={onboarding.tastePage}>
         <h1 className={styles.heading}>
           {t(mode === 'kpop' ? '좋아하는 가수를 골라 주세요' : '좋아하는 작품을 골라 주세요')}
         </h1>
         {!data && <p role="status">{error ?? t('취향 목록을 불러오고 있어요.')}</p>}
         {error && <Button onClick={retry}>{t('다시 불러오기')}</Button>}
         {data?.length === 0 && <p>{t('고를 수 있는 취향이 아직 없어요.')}</p>}
-        <div className={onboarding.mediaChoices}>
-          {data?.map((item) => (
+        <div className={onboarding.tasteChoices}>
+          {choices?.map((item) => (
             <ChoiceCard
               key={item.id}
               className={onboarding.tasteChoice}
@@ -96,7 +105,7 @@ export default function Taste() {
           ))}
         </div>
       </div>
-      <div className={styles.footer}>
+      <div className={`${styles.footer} ${onboarding.tasteFooter}`}>
         <Button
           className={styles.primaryButton}
           disabled={!data || saving}

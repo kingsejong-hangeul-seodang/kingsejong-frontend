@@ -15,12 +15,14 @@ import { ContentPoster } from '@/components/content/ContentPoster'
 import { catalogEnabled, catalogKey, screenModes, useCatalogList } from '@/hooks/useCatalog'
 import { Button } from '@/components/ui/Button'
 import { useLearningOverview } from '@/hooks/useLearningOverview'
+import { useTastes } from '@/hooks/useStudy'
 import { useSavePreferences } from '@/hooks/useSavePreferences'
 import { navigate } from '@/app/router'
 import { homeScreen } from '@/app/learningFlow'
 import { writeModes, engineStages } from '@/api/api'
 import type { ScreenName } from '@/app/routes/screens'
 import styles from '@/styles/screens.module.css'
+import { dramaCardText, dramaWorkFromThumbnail, songCardText } from './mediaCardText'
 
 const basicPractice = {
   beginner: {
@@ -61,8 +63,21 @@ export function HomeScreen({ mode }: { mode: Mode }) {
   const { records, today, streak, userLevel } = overview
   const basic = basicPractice[preferences.stage]
   const list = useCatalogList(mode, preferences.stage)
+  const { data: dramaTastes } = useTastes(
+    'kdrama',
+    mode === 'drama' && Boolean(list.data?.some((item) => item.tasteName === undefined)),
+  )
+  const dramaWorkNames = dramaTastes?.map(({ name }) => name)
+  const catalogItems = list.data ?? []
+  const orderedItems =
+    mode === 'basic'
+      ? catalogItems
+      : catalogItems.toSorted(
+          (a, b) =>
+            Number(Boolean(b.thumbnailUrl?.trim())) - Number(Boolean(a.thumbnailUrl?.trim())),
+        )
   const choices = catalogEnabled
-    ? (list.data ?? []).map((item) => ({
+    ? orderedItems.map((item) => ({
         ...item,
         id: catalogKey(item.id),
         mode: screenModes[item.mode],
@@ -78,6 +93,7 @@ export function HomeScreen({ mode }: { mode: Mode }) {
         )
         .map((content) => ({
           ...content,
+          tasteName: null,
           writeMode: writeModes[engineStages[preferences.stage]],
           title:
             preferences.stage === 'pro' ? (content.dictationTitle ?? content.title) : content.title,
@@ -252,38 +268,54 @@ export function HomeScreen({ mode }: { mode: Mode }) {
           )
         ) : (
           <div className={homeStyles.contentCards} data-name="cards">
-            {choices.map((content) => (
-              <ContentCard
-                key={content.id}
-                className={mode === 'drama' ? homeStyles.dramaCard : homeStyles.popCard}
-                label={[content.title, content.source].filter(Boolean).join(' ')}
-                onClick={() => handleOpenContent(content.id, content.thumbnailUrl)}
-                poster={
-                  <ContentPoster
-                    kind={mode}
-                    thumbnailUrl={content.thumbnailUrl}
-                    durationSec={content.durationSec}
-                    tasteLabel={
-                      content.selected
-                        ? mode === 'drama'
-                          ? t('고른 작품')
-                          : t('고른 가수')
-                        : undefined
-                    }
-                    completed={content.completed}
-                  />
-                }
-                title={<p className={styles.sectionTitle}>{content.title}</p>}
-                description={[
-                  content.source,
-                  content.writeMode === 'dictation'
-                    ? t('듣고 쓰기')
-                    : t('{0}칸', content.cellCount),
-                ]
-                  .filter(Boolean)
-                  .join(' · ')}
-              />
-            ))}
+            {choices.map((content) => {
+              const song = mode === 'pop' ? songCardText(content.title, content.source) : null
+              const drama =
+                mode === 'drama'
+                  ? dramaCardText(
+                      content.title,
+                      content.source,
+                      dramaWorkNames,
+                      content.tasteName === undefined && dramaTastes
+                        ? dramaWorkFromThumbnail(content.thumbnailUrl, dramaTastes)
+                        : content.tasteName,
+                      content.thumbnailUrl,
+                    )
+                  : null
+              const title =
+                song?.title ?? (drama ? drama.title || t('작품명 미확인') : content.title)
+              const artist = song ? song.artist || t('가수 정보 없음') : undefined
+              const exercise =
+                content.writeMode === 'dictation' ? t('듣고 쓰기') : t('{0}칸', content.cellCount)
+              return (
+                <ContentCard
+                  key={content.id}
+                  kind={mode}
+                  label={[title, artist ?? drama?.subtitle].filter(Boolean).join(' · ')}
+                  onClick={() => handleOpenContent(content.id, content.thumbnailUrl)}
+                  poster={
+                    <ContentPoster
+                      kind={mode}
+                      flushIllustration
+                      thumbnailUrl={content.thumbnailUrl}
+                      durationSec={content.durationSec}
+                      tasteLabel={
+                        content.selected
+                          ? mode === 'drama'
+                            ? t('고른 작품')
+                            : t('고른 가수')
+                          : undefined
+                      }
+                      completed={content.completed}
+                    />
+                  }
+                  title={title}
+                  artist={artist}
+                  subtitle={drama?.subtitle}
+                  description={exercise}
+                />
+              )
+            })}
           </div>
         )}
       </div>

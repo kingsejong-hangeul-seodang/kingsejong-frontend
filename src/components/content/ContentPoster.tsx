@@ -10,7 +10,15 @@ const fallbackImages: Record<ArtworkKind, string> = {
   drama: '/assets/figma/547a2.png',
 }
 
-function PosterImage({ url, kind }: { url: string | null; kind: ArtworkKind }) {
+function PosterImage({
+  url,
+  kind,
+  flushIllustration,
+}: {
+  url: string | null
+  kind: ArtworkKind
+  flushIllustration: boolean
+}) {
   const [failed, setFailed] = useState(false)
   const image = !failed && url?.trim()
   return (
@@ -18,6 +26,7 @@ function PosterImage({ url, kind }: { url: string | null; kind: ArtworkKind }) {
       className={styles.image}
       src={image || fallbackImages[kind]}
       data-fallback={!image}
+      data-flush-illustration={flushIllustration && (!image || image.startsWith('/assets/figma/'))}
       alt=""
       loading="lazy"
       onError={image ? () => setFailed(true) : undefined}
@@ -30,6 +39,7 @@ export function ContentPoster({
   thumbnailUrl,
   durationSec,
   compact = false,
+  flushIllustration = false,
   tasteLabel,
   completed = false,
 }: {
@@ -37,6 +47,7 @@ export function ContentPoster({
   thumbnailUrl?: string | null
   durationSec?: number | null
   compact?: boolean
+  flushIllustration?: boolean
   tasteLabel?: string | undefined
   completed?: boolean | undefined
 }) {
@@ -50,7 +61,12 @@ export function ContentPoster({
 
   return (
     <div className={styles.poster} data-compact={compact}>
-      <PosterImage key={thumbnailUrl} kind={kind} url={thumbnailUrl ?? null} />
+      <PosterImage
+        key={thumbnailUrl}
+        kind={kind}
+        url={thumbnailUrl ?? null}
+        flushIllustration={flushIllustration}
+      />
       {(tasteLabel || completed) && (
         <div className={styles.badges}>
           {tasteLabel && <Badge tone="brand">{tasteLabel}</Badge>}

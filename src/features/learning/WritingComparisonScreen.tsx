@@ -8,10 +8,11 @@ import { SejongMessage } from '@/components/SejongMessage'
 import { AnswerPaper } from '@/features/learning/reference/AnswerPaper'
 import { SubmittedWriting } from '@/components/writing/SubmittedWriting'
 import { useSession, type Stage } from '@/app/useSession'
+import { homeScreen } from '@/app/learningFlow'
 import { navigate } from '@/app/router'
 import { learningContent, targetCells } from '@/data/content'
 import { useAnswerStrokes } from './reference/useAnswerStrokes'
-import { retryCellIndexes, shapeFeedback, visibleGrade } from '@/data/writingFeedback'
+import { shapeFeedback, visibleGrade } from '@/data/writingFeedback'
 import { createStrokeReplay, strokeProgress, strokeReplayStepMs } from '@/data/strokeReplay'
 import { useReplay } from '@/features/learning/reference/useReplay'
 import { ReplayControls } from '@/features/learning/reference/ReplayControls'
@@ -26,14 +27,12 @@ export function WritingComparisonScreen({ stage }: { stage: Stage }) {
     resultOrigin,
     selectJamo,
     selectComparisonCell,
-    beginAttempt,
     notify,
   } = useSession()
-  const { goNext } = useNextContent()
-  function handleRetry(scope: 'all' | 'errors' = 'all') {
-    beginAttempt(stage, scope)
+  const { goNext, mode } = useNextContent()
+  function handleHome() {
     notify('')
-    navigate(`write-${stage}`)
+    navigate(homeScreen(mode))
   }
   function handleBack() {
     notify('')
@@ -54,7 +53,6 @@ export function WritingComparisonScreen({ stage }: { stage: Stage }) {
       ? draft.target
       : learningContent(contentId, practiceTarget).targets[stage]
   const { strokes, error, retry } = useAnswerStrokes(target)
-  const canRetryErrors = draft?.stage === stage && retryCellIndexes(draft).length > 0
   const chars = targetCells(target, stage)
   const grade = draft?.stage === stage ? visibleGrade(draft.grade) : undefined
   const references = chars.map((char) => strokes[char] ?? [])
@@ -179,9 +177,9 @@ export function WritingComparisonScreen({ stage }: { stage: Stage }) {
             className={styles.secondaryAction}
             variant="secondary"
             data-action="버튼/보조"
-            onClick={() => handleRetry(canRetryErrors ? 'errors' : 'all')}
+            onClick={handleHome}
           >
-            {t('다시 쓰기')}
+            {t('홈으로')}
           </Button>
           <Button
             className={styles.primaryAction}

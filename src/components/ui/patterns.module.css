@@ -195,13 +195,99 @@
   display: flex;
   flex-direction: column;
   align-items: flex-start;
+  flex: 1;
   gap: 4px;
   width: 100%;
-  padding: var(--space-stack-m) var(--space-block-pad) var(--space-block-pad);
+  padding: var(--space-stack-m) clamp(12px, 3vw, var(--space-block-pad)) var(--space-block-pad);
 }
-.description {
+.artist,
+.cardTitle {
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  word-break: keep-all;
+}
+.artist {
   color: var(--color-text-2);
-  font-size: 14px;
-  line-height: 21px;
-  letter-spacing: -0.28px;
+  font-size: 0.875rem;
+  font-weight: 600;
+  line-height: 1.4;
+}
+.cardTitle {
+  color: var(--color-text-1);
+  font-family: var(--font-family-base);
+  font-size: clamp(1rem, 3vw, 1.25rem);
+  font-weight: 700;
+  letter-spacing: -0.4px;
+  line-height: 1.35;
+  white-space: normal;
+}
+.contentCard[data-kind='drama'] .cardTitle {
+  font-size: clamp(1.125rem, 3.4vw, 1.5rem);
+}
+.cardExercise {
+  margin-block-start: auto;
+  padding-block-start: 4px;
+  color: var(--color-text-2);
+  font-size: 0.875rem;
+  line-height: 1.5;
+}
+.sceneTitle {
+  color: var(--color-text-3);
+  font-size: 0.8125rem;
+  line-height: 1.5;
+}
+.contentCard[data-kind='drama'] .cardExercise {
+  color: var(--color-text-3);
+  font-size: 0.75rem;
+}
+.titleViewport {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+}
+.titleViewport .clampedTitle {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  block-size: 2lh;
+  overflow: hidden;
+  overflow-wrap: normal;
+  text-overflow: ellipsis;
+  white-space: normal;
+  word-break: keep-all;
+}
+.titleViewport .marqueeTitle {
+  position: absolute;
+  inset: 0 auto auto 0;
+  visibility: hidden;
+  width: max-content;
+  white-space: nowrap;
+}
+@keyframes scrollCardTitle {
+  0%,
+  10% {
+    transform: translateX(0);
+  }
+  90%,
+  100% {
+    transform: translateX(calc(-1 * var(--title-scroll-distance)));
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .contentCard:focus-visible [data-title-overflow='true'] .clampedTitle {
+    visibility: hidden;
+  }
+  .contentCard:focus-visible [data-title-overflow='true'] .marqueeTitle {
+    visibility: visible;
+    animation: scrollCardTitle var(--title-scroll-duration) linear infinite alternate;
+  }
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .contentCard:hover [data-title-overflow='true'] .clampedTitle {
+    visibility: hidden;
+  }
+  .contentCard:hover [data-title-overflow='true'] .marqueeTitle {
+    visibility: visible;
+    animation: scrollCardTitle var(--title-scroll-duration) linear infinite alternate;
+  }
 }

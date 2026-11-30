@@ -35,7 +35,7 @@ export default function ModeSelect() {
   async function handleContinue() {
     if (pending.current) return
     notify('')
-    if (preferences.mode !== 'basic' && (!backend || studyApi)) {
+    if (preferences.mode === 'pop' && (!backend || studyApi)) {
       navigate('taste')
       return
     }

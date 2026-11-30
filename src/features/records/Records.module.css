@@ -1,9 +1,15 @@
-.notes {
+.emptyState {
   display: flex;
   flex-direction: column;
+  align-items: center;
+  align-self: stretch;
+  justify-content: center;
   gap: var(--space-stack-m);
+  min-block-size: 144px;
+  padding-block: var(--space-stack-m);
+  text-align: center;
 }
-.notes p {
+.emptyState p {
   font-size: 16px;
   line-height: 25px;
   color: var(--color-text-2);

@@ -104,6 +104,8 @@ const english: Readonly<Partial<Record<string, string>>> = {
   '문장 1개 · 듣고 쓰기': '1 sentence · Listen and write',
   '고른 작품': 'Selected show',
   '고른 가수': 'Selected artist',
+  '가수 정보 없음': 'Artist unavailable',
+  '작품명 미확인': 'Series title unavailable',
   '듣고 쓰기': 'Listen and write',
   '내 킹세종의 성장': 'My King Sejong’s progress',
   '이전 킹세종': 'Before',

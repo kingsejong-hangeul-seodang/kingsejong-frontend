@@ -11,6 +11,7 @@ import { navigate } from '@/app/router'
 import { useWritingPage } from '@/hooks/useStudy'
 import { useOpenWriting } from '@/hooks/useOpenWriting'
 import styles from '@/styles/screens.module.css'
+import { EmptyRecords } from './EmptyRecords'
 
 const dateLabel = new Intl.DateTimeFormat('ko-KR', {
   timeZone: 'Asia/Seoul',
@@ -30,13 +31,25 @@ export function ServerRecordsScreen() {
     <div className={styles.screen} data-name="records">
       <div className={styles.pageHeader}>
         <h1 className={styles.heading}>{t('쓰기 기록')}</h1>
-        <p className={styles.bodyText}>{t('쓴 글을 누르면 결과를 다시 봐요.')}</p>
+        {Boolean(data?.items.length) && (
+          <p className={styles.bodyText}>{t('쓴 글을 누르면 결과를 다시 봐요.')}</p>
+        )}
       </div>
       <div className={styles.pageWithNavigation}>
         <Panel className={styles.listPanel}>
           {!data && <p role="status">{error ?? t('기록을 불러오고 있어요.')}</p>}
           {error && <Button onClick={retry}>{t('다시 불러오기')}</Button>}
-          {data?.items.length === 0 && <p>{t('아직 저장된 글씨가 없어요.')}</p>}
+          {data?.items.length === 0 &&
+            (cursor ? (
+              <p>{t('아직 저장된 글씨가 없어요.')}</p>
+            ) : (
+              <EmptyRecords
+                onPractice={() => {
+                  notify('')
+                  navigate(homeScreen(preferences.mode))
+                }}
+              />
+            ))}
           {data?.items.map((record) => {
             const stub = record.engineVersion?.endsWith('-stub')
             return (
