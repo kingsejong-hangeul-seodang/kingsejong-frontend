@@ -67,7 +67,7 @@ export function useStrokeReference(target: string) {
   return { ...result, loading: Boolean(key && !result.data && !result.error) }
 }
 
-export function useTastes(mode: TasteItem['mode']) {
+export function useTastes(mode: TasteItem['mode'], enabled = true) {
   const { catalog, preferences } = useSession()
   const { token, tastes } = catalog
   const favorite = studyApi ? '' : mode === 'kpop' ? preferences.singer : preferences.drama
@@ -91,7 +91,7 @@ export function useTastes(mode: TasteItem['mode']) {
       selected: favorite === name,
     }))
   }, [mode, favorite, token])
-  return useCatalogRequest(JSON.stringify([mode, favorite]), tastes, load)
+  return useCatalogRequest(enabled ? JSON.stringify([mode, favorite]) : null, tastes, load)
 }
 
 export function useLevelTestSteps() {

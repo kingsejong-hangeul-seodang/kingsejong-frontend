@@ -25,6 +25,7 @@ type Preview = {
   lines: Line[]
   suggestion: { startSec: number; endSec: number; targets: Partial<Record<Stage, string>> } | null
 }
+type LoadedPreview = Preview & { url: string; localLines: Line[]; localError: string }
 type Imported = {
   contentId: number | null
   seedKey: string
@@ -77,6 +78,22 @@ async function admin<T>(key: string, path: string, method: 'POST' | 'DELETE', bo
   return value as T
 }
 
+async function localSubtitles(videoId: string) {
+  const query = new URLSearchParams({ videoId })
+  const response = await fetch(`/__youtube-captions?${query}`, {
+    method: 'POST',
+    signal: AbortSignal.timeout(50_000),
+  })
+  if (!response.headers.get('Content-Type')?.startsWith('text/plain')) {
+    throw new Error('로컬 자막 도구에 연결하지 못했어요.')
+  }
+  const srt = await response.text()
+  if (!response.ok) throw new Error(srt)
+  const lines = parseSubtitles(srt)
+  if (!lines.length) throw new Error('이 PC에서 받아 온 자막을 읽지 못했어요.')
+  return { srt, lines }
+}
+
 function time(sec: number) {
   const m = Math.floor(sec / 60)
   const s = (sec % 60).toFixed(1).padStart(4, '0')
@@ -88,7 +105,8 @@ export function YoutubeImportPanel() {
   const [url, setUrl] = useState('')
   const [mode, setMode] = useState<'kpop' | 'kdrama'>('kpop')
   const [taste, setTaste] = useState('')
-  const [preview, setPreview] = useState<Preview | null>(null)
+  const [loadedPreview, setLoadedPreview] = useState<LoadedPreview | null>(null)
+  const preview = loadedPreview?.url === url.trim() ? loadedPreview : null
   const [start, setStart] = useState('')
   const [end, setEnd] = useState('')
   const [targets, setTargets] = useState<Record<Stage, string>>({
@@ -102,6 +120,7 @@ export function YoutubeImportPanel() {
   const [result, setResult] = useState<Imported | null>(null)
   const [done, setDone] = useState<Imported[]>([])
   const [busy, setBusy] = useState(false)
+  const [captionStatus, setCaptionStatus] = useState('')
   const [error, setError] = useState('')
 
   function saveKey(value: string) {
@@ -127,22 +146,41 @@ export function YoutubeImportPanel() {
   }
 
   async function loadPreview() {
-    const value = await run(() => admin<Preview>(key, '/youtube/preview', 'POST', { url }))
-    if (!value) return
-    setPreview(value)
-    setResult(null)
-    setManualLines(null)
-    setStart(value.suggestion ? String(value.suggestion.startSec) : '')
-    setEnd(value.suggestion ? String(value.suggestion.endSec) : '')
-    setTargets({
-      beginner: value.suggestion?.targets.beginner ?? '',
-      intermediate: value.suggestion?.targets.intermediate ?? '',
-      advanced: value.suggestion?.targets.advanced ?? '',
+    const requestedUrl = url.trim()
+    setCaptionStatus('영상 정보를 불러오는 중이에요.')
+    await run(async () => {
+      const value = await admin<Preview>(key, '/youtube/preview', 'POST', { url: requestedUrl })
+      let local: Awaited<ReturnType<typeof localSubtitles>> | undefined
+      let localError = ''
+      if (!value.lines.length) {
+        setCaptionStatus('이 PC에서 한국어 자막을 가져오는 중이에요.')
+        try {
+          local = await localSubtitles(value.videoId)
+        } catch (e) {
+          localError = e instanceof Error ? e.message : '이 PC에서 자막을 가져오지 못했어요.'
+        }
+      }
+      setLoadedPreview({ ...value, url: requestedUrl, localLines: local?.lines ?? [], localError })
+      setResult(null)
+      setManualLines(null)
+      setPasted(local?.srt ?? '')
+      setStart(value.suggestion ? String(value.suggestion.startSec) : '')
+      setEnd(value.suggestion ? String(value.suggestion.endSec) : '')
+      if (local) setSubtitleWindow(local.lines)
+      setTargets({
+        beginner: value.suggestion?.targets.beginner ?? '',
+        intermediate: value.suggestion?.targets.intermediate ?? '',
+        advanced: value.suggestion?.targets.advanced ?? '',
+      })
+      setMeaning('')
     })
-    setMeaning('')
+    setCaptionStatus('')
   }
 
   async function create(dryRun: boolean) {
+    if (!preview) return
+    const tasteName = taste.trim()
+    if (!tasteName) return
     const tasks = Object.fromEntries(
       stages
         .filter((stage) => targets[stage].trim())
@@ -154,14 +192,16 @@ export function YoutubeImportPanel() {
           },
         ]),
     )
-    const lines = manualLines
+    const localLines = preview.localLines.length ? preview.localLines : undefined
+    const lines = (manualLines ?? localLines)
       ?.filter((line) => line.startSec >= Number(start) && line.endSec <= Number(end))
       .map((line) => ({ text: line.text, startSec: line.startSec, endSec: line.endSec }))
     const value = await run(() =>
       admin<Imported>(key, '/contents/youtube', 'POST', {
-        url,
+        url: preview.url,
         mode,
-        taste,
+        taste: tasteName,
+        ...(mode === 'kdrama' ? { source: tasteName } : {}),
         ...(start && end ? { startSec: Number(start), endSec: Number(end) } : {}),
         ...(lines ? { lines } : {}),
         tasks,
@@ -184,13 +224,17 @@ export function YoutubeImportPanel() {
 
   function applyPasted() {
     const lines = parseSubtitles(pasted)
-    const first = lines[0]
-    if (!first) {
+    if (!lines.length) {
       setError('자막을 읽지 못했어요. SRT·VTT 또는 "0:17 가사" 모양으로 한 줄씩 넣어 주세요.')
       return
     }
     setError('')
     setManualLines(lines)
+    setSubtitleWindow(lines)
+  }
+
+  function setSubtitleWindow(lines: Line[]) {
+    const first = lines[0]!
     // 붙여 넣은 줄이 최대한 들어가게 (30초까지)
     const from = Math.max(0, Math.floor(first.startSec - 1))
     const last = lines.filter((line) => line.endSec <= from + 30).at(-1) ?? first
@@ -204,7 +248,8 @@ export function YoutubeImportPanel() {
     setEnd(String(Math.min(s + 30, Math.ceil(line.endSec + 1))))
   }
 
-  const shownLines = manualLines ?? preview?.lines ?? []
+  const automaticLines = preview?.localLines.length ? preview.localLines : (preview?.lines ?? [])
+  const shownLines = manualLines ?? automaticLines
   const s = Number(start)
   const e = Number(end)
   return (
@@ -231,18 +276,23 @@ export function YoutubeImportPanel() {
               placeholder="https://www.youtube.com/watch?v=..."
               onChange={(event) => setUrl(event.target.value)}
               onKeyDown={(event) => {
-                if (event.key === 'Enter' && url && key) void loadPreview()
+                if (event.key === 'Enter' && !busy && url.trim() && key) void loadPreview()
               }}
             />
           </label>
           <button
             className={styles.button}
-            disabled={busy || !url || !key}
+            disabled={busy || !url.trim() || !key}
             onClick={() => void loadPreview()}
           >
             자막 불러오기
           </button>
         </div>
+        {captionStatus && (
+          <p role="status" className={styles.muted}>
+            {captionStatus}
+          </p>
+        )}
         {error && (
           <p role="alert" className={styles.error}>
             {error}
@@ -259,22 +309,23 @@ export function YoutubeImportPanel() {
               <p className={styles.muted}>
                 {preview.channel} · {preview.lengthSec ?? '?'}초 · 퍼가기{' '}
                 {preview.embeddable ? '가능' : '불가 (문장만)'} · 자막{' '}
-                {preview.captionKind === 'manual'
-                  ? '사람이 단 자막'
-                  : preview.captionKind === 'asr'
-                    ? '자동 자막'
-                    : '없음'}{' '}
-                {preview.lines.length}줄
+                {preview.localLines.length
+                  ? '이 PC에서 불러옴'
+                  : preview.captionKind === 'manual'
+                    ? '사람이 단 자막'
+                    : preview.captionKind === 'asr'
+                      ? '자동 자막'
+                      : '없음'}{' '}
+                {automaticLines.length}줄
               </p>
             </div>
           </div>
-          {preview.captionsBlocked && !manualLines && (
+          {preview.localError && !manualLines && (
             <p role="alert" className={styles.error}>
-              유튜브가 지금 이 네트워크의 자막 요청을 막았어요 (봇 확인). 잠시 뒤 다시 불러오거나,
-              아래에 자막을 붙여 넣으세요.
+              {preview.localError} 아래에 자막을 직접 넣을 수 있어요.
             </p>
           )}
-          <details open={preview.lines.length === 0}>
+          <details open={automaticLines.length === 0}>
             <summary>
               자막 직접 넣기 {manualLines ? `(${manualLines.length}줄 적용됨)` : '(선택)'}
             </summary>
@@ -294,9 +345,12 @@ export function YoutubeImportPanel() {
                 {manualLines && (
                   <button
                     className={`${styles.button} ${styles.secondary}`}
-                    onClick={() => setManualLines(null)}
+                    onClick={() => {
+                      setManualLines(null)
+                      if (preview.localLines.length) setSubtitleWindow(preview.localLines)
+                    }}
                   >
-                    유튜브 자막으로 되돌리기
+                    불러온 자막으로 되돌리기
                   </button>
                 )}
               </div>
@@ -380,14 +434,14 @@ export function YoutubeImportPanel() {
           <div className={styles.row}>
             <button
               className={`${styles.button} ${styles.secondary}`}
-              disabled={busy || !taste}
+              disabled={busy || !taste.trim()}
               onClick={() => void create(true)}
             >
               미리 만들어 보기 (저장 안 함)
             </button>
             <button
               className={styles.button}
-              disabled={busy || !taste}
+              disabled={busy || !taste.trim()}
               onClick={() => void create(false)}
             >
               콘텐츠 만들기

@@ -37,7 +37,13 @@ export function ContentClip({
   const handleUnavailable = useCallback(() => setVideoFailed(true), [])
   const { clip, lines = [] } = content
   const videoId = clip?.youtubeVideoId
-  const playable = clip?.embeddable && typeof videoId === 'string' && /^[\w-]{11}$/.test(videoId)
+  const hasVideoId = typeof videoId === 'string' && /^[\w-]{11}$/.test(videoId)
+  const playable = clip?.embeddable && hasVideoId
+  const thumbnailUrl =
+    content.thumbnailUrl?.trim() ||
+    (hasVideoId && !/^VIDEO_ID_\d+$/.test(videoId)
+      ? `https://i.ytimg.com/vi/${videoId}/hqdefault.jpg`
+      : null)
   const clipEnd = clip ? Math.min(clip.endSec, clip.startSec + 30) : 0
   const activeLine =
     time === null
@@ -100,7 +106,7 @@ export function ContentClip({
         <div className={styles.clipMedia} data-illustration={illustrated ? kind : undefined}>
           <ContentPoster
             kind={kind}
-            thumbnailUrl={content.thumbnailUrl ?? null}
+            thumbnailUrl={thumbnailUrl}
             durationSec={content.durationSec ?? null}
           />
           {((playable && !videoFailed) || speech.available) && (

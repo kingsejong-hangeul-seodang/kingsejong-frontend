@@ -4,7 +4,6 @@ import { MainNavigation } from '@/components/ui/MainNavigation'
 import { ListRow } from '@/components/ui/ListRow'
 import { Panel } from '@/components/ui/Panel'
 import { Badge } from '@/components/ui/Badge'
-import { Button } from '@/components/ui/Button'
 import { homeScreen } from '@/app/learningFlow'
 import type { ScreenName } from '@/app/routes/screens'
 import { useSession } from '@/app/useSession'
@@ -12,8 +11,8 @@ import { navigate } from '@/app/router'
 import { contentById } from '@/data/content'
 import { listRecords, type WritingRecord } from '@/data/writingRecords'
 import styles from '@/styles/screens.module.css'
-import recordsLayout from '@/features/records/Records.module.css'
 import { writingHistoryApi } from '@/api/api'
+import { EmptyRecords } from './EmptyRecords'
 import { ServerRecordsScreen } from './ServerRecordsScreen'
 export default function Records() {
   return writingHistoryApi ? <ServerRecordsScreen /> : <LocalRecordsScreen />
@@ -58,7 +57,9 @@ function LocalRecordsScreen() {
     <div className={styles.screen} data-name="records — 쓰기 기록" data-node-id="67:2920">
       <div className={styles.pageHeader}>
         <p className={styles.heading}>{t('쓰기 기록')}</p>
-        <p className={styles.bodyText}>{t('쓴 글을 누르면 결과를 다시 봐요.')}</p>
+        {records.length > 0 && (
+          <p className={styles.bodyText}>{t('쓴 글을 누르면 결과를 다시 봐요.')}</p>
+        )}
       </div>
       <div className={styles.pageWithNavigation}>
         <Panel className={styles.listPanel}>
@@ -68,12 +69,7 @@ function LocalRecordsScreen() {
             </p>
           )}
           {!loading && !records.length && !message && (
-            <div className={recordsLayout.notes}>
-              <p className={styles.panelBody}>{t('아직 저장한 글씨가 없어요. 한 줄 써 볼까요?')}</p>
-              <Button onClick={() => navigate(homeScreen(preferences.mode))}>
-                {t('연습할 글 고르기')}
-              </Button>
-            </div>
+            <EmptyRecords onPractice={() => handleNavigate(homeScreen(preferences.mode))} />
           )}
           {records.map((record) => {
             const graded = record.grade && !record.grade.engineVersion.endsWith('stub')
