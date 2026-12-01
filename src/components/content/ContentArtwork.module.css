@@ -23,8 +23,10 @@
 }
 
 .image[data-fallback='true'] {
+  /* 킹세종 전신을 잘리지 않게 아래 가운데에 */
   object-fit: contain;
-  padding: var(--space-stack-s);
+  object-position: center bottom;
+  padding: 7% var(--space-stack-s) 3%;
 }
 
 .image[data-flush-illustration='true'] {

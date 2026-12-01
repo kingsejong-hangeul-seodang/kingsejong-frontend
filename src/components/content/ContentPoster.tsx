@@ -2,13 +2,9 @@ import { useUiText } from '@/app/useUiText'
 import { useState } from 'react'
 import { Badge } from '@/components/ui/Badge'
 import styles from './ContentArtwork.module.css'
+import { posterArt } from '@/data/characterFallback'
 
 type ArtworkKind = 'pop' | 'drama'
-
-const fallbackImages: Record<ArtworkKind, string> = {
-  pop: '/assets/figma/3d07b.png',
-  drama: '/assets/figma/547a2.png',
-}
 
 function PosterImage({
   url,
@@ -20,16 +16,19 @@ function PosterImage({
   flushIllustration: boolean
 }) {
   const [failed, setFailed] = useState(false)
-  const image = !failed && url?.trim()
+  const art = posterArt(failed ? null : url, kind)
   return (
     <img
       className={styles.image}
-      src={image || fallbackImages[kind]}
-      data-fallback={!image}
-      data-flush-illustration={flushIllustration && (!image || image.startsWith('/assets/figma/'))}
+      src={art.src}
+      data-fallback={art.fallback}
+      data-flush-illustration={
+        flushIllustration && (art.fallback || art.src.startsWith('/assets/'))
+      }
+      style={art.shift ? { transform: `translateX(${art.shift}%)` } : undefined}
       alt=""
       loading="lazy"
-      onError={image ? () => setFailed(true) : undefined}
+      onError={art.fallback ? undefined : () => setFailed(true)}
     />
   )
 }

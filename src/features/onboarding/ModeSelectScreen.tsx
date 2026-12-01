@@ -1,3 +1,5 @@
+import { characterFallback } from '@/data/characterFallback'
+import { characterShift } from '@/data/characterArt'
 import { SessionExpiredError, backend, studyApi } from '@/api/api'
 import { useUiText } from '@/app/useUiText'
 import { useRef, useState } from 'react'
@@ -13,9 +15,6 @@ import { SejongMessage } from '@/components/SejongMessage'
 import { AppBar } from '@/components/ui/AppBar'
 import styles from '@/styles/screens.module.css'
 import { Button } from '@/components/ui/Button'
-
-const img1 = '/assets/figma/3d07b.png'
-const img2 = '/assets/figma/547a2.png'
 
 const imgIcon1 = '/assets/figma/4d822.svg'
 const imgIcon2 = '/assets/figma/68c51.svg'
@@ -86,7 +85,12 @@ export default function ModeSelect() {
                 data-node-id="67:1200"
                 data-name="킹세종 얼굴"
               >
-                <img alt="" className={styles.containImage} src={img1} />
+                <img
+                  alt=""
+                  className={onboardingStyles.modeCharacterImage}
+                  src={characterFallback.pop}
+                  style={{ transform: `translateX(${characterShift(characterFallback.pop)}%)` }}
+                />
               </div>
               <div
                 className={onboardingStyles.modeSelectionIcon}
@@ -123,7 +127,11 @@ export default function ModeSelect() {
                 data-node-id="67:1209"
                 data-name="킹세종 얼굴"
               >
-                <img alt="" className={styles.containImage} src={img2} />
+                <img
+                  alt=""
+                  className={onboardingStyles.modeCharacterImage}
+                  src={characterFallback.drama}
+                />
               </div>
               <div
                 className={onboardingStyles.modeSelectionIcon}
