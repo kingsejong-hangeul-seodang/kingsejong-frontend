@@ -274,7 +274,7 @@ const english: Readonly<Partial<Record<string, string>>> = {
   '따라 쓸 글자 없이, 한 칸에 한 글자씩 써요.': 'Write one character per box without a guide.',
   '· 지금': '· Current',
   '처리 중': 'Submitting…',
-  '선생님께 받은 로그인 코드를 입력해 주세요.': 'Enter the login code from your teacher.',
+  '로그인 코드를 입력해 주세요.': 'Enter your login code.',
   '코드를 알려 주세요': 'Enter your code',
   '선생님께 받은 코드를 넣어 주세요.': 'Use the code your teacher gave you.',
   '쓴 글씨를 저장해도 좋아요': 'Save my handwriting',

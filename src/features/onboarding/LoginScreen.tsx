@@ -22,7 +22,7 @@ export default function Login() {
   function handleContinue() {
     const code = preferences.code.trim()
     if (!/^[A-Za-z0-9]+(?:-[A-Za-z0-9]+)*$/.test(code)) {
-      notify(t('선생님께 받은 로그인 코드를 입력해 주세요.'))
+      notify(t('로그인 코드를 입력해 주세요.'))
       return
     }
     void enter(code)
