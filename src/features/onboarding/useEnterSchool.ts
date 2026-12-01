@@ -22,9 +22,9 @@ export function useEnterSchool() {
     setPending(true)
     try {
       const { accessToken, me } = backend ? await backend.login(code) : demoLogin(code)
+      // 쓴 글씨 저장 동의는 계정을 만들 때 받은 값을 서버가 갖고 있어서 로그인에서는 바꾸지 않는다
       const patch = {
         locale: preferences.language === 'English' ? ('en' as const) : ('ko' as const),
-        consentAgreed: preferences.consent,
       }
       const saved = backend ? await backend.updateMe(accessToken, patch) : { ...me, ...patch }
       const stage =
