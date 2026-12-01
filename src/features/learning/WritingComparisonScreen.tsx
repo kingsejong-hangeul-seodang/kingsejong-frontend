@@ -12,6 +12,8 @@ import { homeScreen } from '@/app/learningFlow'
 import { navigate } from '@/app/router'
 import { learningContent, targetCells } from '@/data/content'
 import { useAnswerStrokes } from './reference/useAnswerStrokes'
+import { useLearningTask } from './hooks/useLearningTask'
+import { answerMeaning } from '@/data/answerMeaning'
 import { shapeFeedback, visibleGrade } from '@/data/writingFeedback'
 import { createStrokeReplay, strokeProgress, strokeReplayStepMs } from '@/data/strokeReplay'
 import { useReplay } from '@/features/learning/reference/useReplay'
@@ -53,6 +55,9 @@ export function WritingComparisonScreen({ stage }: { stage: Stage }) {
       ? draft.target
       : learningContent(contentId, practiceTarget).targets[stage]
   const { strokes, error, retry } = useAnswerStrokes(target)
+  // 정답의 영어 뜻: 쓸 글의 뜻, 없으면 그 글이 든 자막 줄의 번역
+  const { task } = useLearningTask(stage)
+  const meaning = task?.target === target ? answerMeaning(task.content, target) : null
   const chars = targetCells(target, stage)
   const grade = draft?.stage === stage ? visibleGrade(draft.grade) : undefined
   const references = chars.map((char) => strokes[char] ?? [])
@@ -111,6 +116,11 @@ export function WritingComparisonScreen({ stage }: { stage: Stage }) {
           </div>
           <div className={learningStyles.referenceRow} data-name="vs-line">
             <p className={styles.controlLabel}>{t('정답')}</p>
+            {meaning && (
+              <p className={learningStyles.answerMeaning}>
+                <span className={styles.secondaryText}>{t('뜻')}</span> {meaning}
+              </p>
+            )}
             <AnswerPaper
               stage={stage}
               target={target}
