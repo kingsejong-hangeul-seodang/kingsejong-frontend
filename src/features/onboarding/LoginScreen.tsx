@@ -11,11 +11,9 @@ import { Button } from '@/components/ui/Button'
 import { CodeField } from '@/features/onboarding/components/CodeField'
 import { useEnterSchool } from './useEnterSchool'
 
-const imgIcon1 = '/assets/figma/fb114.svg'
-
 export default function Login() {
   const t = useUiText()
-  const { preferences, update, notify } = useSession()
+  const { preferences, notify } = useSession()
   const { enter, pending } = useEnterSchool()
   function handleBack() {
     notify('')
@@ -28,9 +26,6 @@ export default function Login() {
       return
     }
     void enter(code)
-  }
-  function handleConsentChange() {
-    update({ consent: !preferences.consent })
   }
   return (
     <div className={styles.centeredScreen} data-node-id="67:820" data-name="login — 로그인 코드">
@@ -55,43 +50,6 @@ export default function Login() {
               data-node-id="67:836"
               data-name="input"
             />
-          </div>
-          <div className={styles.listRow} data-node-id="67:838" data-name="row">
-            <div className={styles.rowContent} data-node-id="67:839" data-name="row-main">
-              <p className={styles.rowTitle} data-node-id="67:840">
-                {t('쓴 글씨를 저장해도 좋아요')}
-              </p>
-              <p className={styles.rowDescription} data-node-id="67:841">
-                {t('글씨 교정과 학습 기록에만 써요')}
-              </p>
-            </div>
-            <div className={styles.rowTrailing} data-node-id="67:842" data-name="row-trail">
-              <button
-                className={onboardingStyles.consentButton}
-                data-node-id="67:843"
-                data-name="check"
-                type="button"
-                data-action="check"
-                aria-label={t('쓴 글씨 저장 동의')}
-                data-selected={preferences.consent}
-                aria-pressed={preferences.consent}
-                onClick={handleConsentChange}
-              >
-                <div
-                  className={onboardingStyles.consentMark}
-                  data-node-id="67:844"
-                  data-name="span"
-                >
-                  <div
-                    className={onboardingStyles.consentIcon}
-                    data-node-id="67:845"
-                    data-name="icon"
-                  >
-                    <img alt="" className={styles.fillImage} src={imgIcon1} />
-                  </div>
-                </div>
-              </button>
-            </div>
           </div>
         </Panel>
       </div>
