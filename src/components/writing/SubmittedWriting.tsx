@@ -36,7 +36,7 @@ export function SubmittedWriting({
       name="submitted-writing"
       count={current.cells.length}
       columns={current.stage === 'pro' ? 10 : current.cells.length}
-      cellSize={current.stage === 'beginner' ? 144 : current.stage === 'mid' ? 96 : 72}
+      cellSize={current.stage === 'beginner' ? 200 : current.stage === 'mid' ? 128 : 96}
       groups={current.wordGroups ?? targetGroups(current.target, current.stage)}
       groupGap={current.stage === 'mid' ? 96 : undefined}
       compact={compact}

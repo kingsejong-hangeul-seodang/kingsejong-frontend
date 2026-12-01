@@ -37,11 +37,12 @@
   filter: brightness(0);
 }
 .name {
+  font-family: var(--font-family-brush);
   width: 100%;
   color: var(--color-text-1);
-  font-size: 14px;
-  line-height: 21px;
-  font-weight: 700;
+  font-size: 16px;
+  line-height: 22px;
+  font-weight: 400;
   text-align: center;
   word-break: keep-all;
 }

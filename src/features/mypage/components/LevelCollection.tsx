@@ -22,7 +22,7 @@ export function LevelCollection({
             key={level.no}
             className={local.card}
             data-current={currentNo === level.no}
-            aria-label={`${level.name} · ${unlocked ? t('달성') : t('{0} EXP에 공개', level.minExp.toLocaleString('ko-KR'))}`}
+            aria-label={`${t(level.name)} · ${unlocked ? t('달성') : t('{0} EXP에 공개', level.minExp.toLocaleString('ko-KR'))}`}
           >
             <div className={local.artwork}>
               {image ? (
@@ -34,7 +34,7 @@ export function LevelCollection({
                 />
               ) : null}
             </div>
-            <p className={local.name}>{level.name}</p>
+            <p className={local.name}>{t(level.name)}</p>
             <p className={local.exp}>{level.minExp.toLocaleString('ko-KR')} EXP</p>
           </div>
         )

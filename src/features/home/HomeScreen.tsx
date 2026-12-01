@@ -164,7 +164,7 @@ export function HomeScreen({ mode }: { mode: Mode }) {
           <StatCard
             className={homeStyles.statCard}
             label={t('레벨 · 내 킹세종 보기')}
-            value={userLevel?.name ?? '—'}
+            value={userLevel?.name ? t(userLevel.name) : '—'}
             onClick={handleMypage}
           />
           {userLevel && (

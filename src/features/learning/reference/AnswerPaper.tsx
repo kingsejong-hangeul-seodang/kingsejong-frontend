@@ -27,7 +27,7 @@ export function AnswerPaper({
       name="answer-writing"
       count={cells.length}
       columns={Math.min(10, cells.length)}
-      cellSize={stage === 'beginner' ? 144 : stage === 'mid' ? 96 : 72}
+      cellSize={stage === 'beginner' ? 200 : stage === 'mid' ? 128 : 96}
       groups={
         (draft?.stage === stage ? draft.wordGroups : undefined) ?? targetGroups(target, stage)
       }

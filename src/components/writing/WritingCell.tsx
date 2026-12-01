@@ -120,6 +120,9 @@ export function WritingCell({
         height={288}
         aria-label={t('글씨 쓰기 칸')}
         tabIndex={0}
+        // 길게 누를 때 뜨는 메뉴·끌기를 막는다 (아이패드)
+        onContextMenu={(event) => event.preventDefault()}
+        onDragStart={(event) => event.preventDefault()}
         onPointerDown={(event) => {
           if (
             pointer.current !== null ||

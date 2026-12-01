@@ -32,7 +32,7 @@ export default function Lang() {
           className={styles.verticalGuide}
           title={t('어서 오세요, 한글서당이에요')}
           description={t('어떤 말로 안내할까요?')}
-          src={'/assets/figma/fc462.png'}
+          src={'/assets/characters/sejong-brush.webp'}
           vertical={true}
           characterWidth={200}
           characterHeight={319.6}

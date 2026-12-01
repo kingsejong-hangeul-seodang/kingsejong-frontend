@@ -1,3 +1,4 @@
+import { BrushTitle } from '@/components/BrushTitle'
 import { useUiText } from '@/app/useUiText'
 import { useEffect, useState } from 'react'
 import { MainNavigation } from '@/components/ui/MainNavigation'
@@ -56,7 +57,7 @@ function LocalRecordsScreen() {
   return (
     <div className={styles.screen} data-name="records — 쓰기 기록" data-node-id="67:2920">
       <div className={styles.pageHeader}>
-        <p className={styles.heading}>{t('쓰기 기록')}</p>
+        <BrushTitle name="records" />
         {records.length > 0 && (
           <p className={styles.bodyText}>{t('쓴 글을 누르면 결과를 다시 봐요.')}</p>
         )}

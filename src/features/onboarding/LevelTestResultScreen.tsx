@@ -114,7 +114,7 @@ export function LevelTestResultScreen() {
                 <div className={styles.stepNumber}>
                   <p className={styles.stepNumberText}>{task.step}</p>
                 </div>
-                <p className={styles.stepText}>{task.title}</p>
+                <p className={styles.stepText}>{t(task.title)}</p>
                 <Badge tone={task.tone}>{task.label}</Badge>
               </div>
             ))}

@@ -1,0 +1,24 @@
+.title {
+  margin: 0;
+  max-width: 100%;
+}
+.title[data-align='center'] {
+  width: 100%;
+}
+.title img {
+  display: block;
+  width: auto;
+  max-width: 100%;
+  object-fit: contain;
+  object-position: left center;
+}
+.title[data-size='page'] img {
+  height: 48px;
+}
+.title[data-size='hero'] img {
+  height: 72px;
+}
+.title[data-align='center'] img {
+  margin-inline: auto;
+  object-position: center;
+}

@@ -4,7 +4,7 @@ import styles from './ManuscriptPaper.module.css'
 type Props = {
   count: number
   columns?: number
-  cellSize?: 72 | 96 | 144
+  cellSize?: number
   compact?: boolean
   caption?: ReactNode
   renderCell: (index: number) => ReactNode

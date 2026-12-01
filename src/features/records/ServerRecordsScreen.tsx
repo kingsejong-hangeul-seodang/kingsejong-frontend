@@ -1,3 +1,4 @@
+import { BrushTitle } from '@/components/BrushTitle'
 import { useUiText } from '@/app/useUiText'
 import { useState } from 'react'
 import { MainNavigation } from '@/components/ui/MainNavigation'
@@ -30,7 +31,7 @@ export function ServerRecordsScreen() {
   return (
     <div className={styles.screen} data-name="records">
       <div className={styles.pageHeader}>
-        <h1 className={styles.heading}>{t('쓰기 기록')}</h1>
+        <BrushTitle name="records" />
         {Boolean(data?.items.length) && (
           <p className={styles.bodyText}>{t('쓴 글을 누르면 결과를 다시 봐요.')}</p>
         )}
