@@ -110,12 +110,13 @@ export function ContentClip({
             durationSec={content.durationSec ?? null}
           />
           {((playable && !videoFailed) || speech.available) && (
+            // 그림 전체를 눌러 재생 (아이패드는 처음 재생에 한 번 눌러야 해요)
             <button
               className={styles.playButton}
               aria-label={t('클립 듣기')}
               onClick={() => play(1, true)}
             >
-              <img src="/assets/figma/daefb.svg" width="24" height="24" alt="" />
+              <span className={styles.playIcon} aria-hidden="true" />
             </button>
           )}
         </div>
