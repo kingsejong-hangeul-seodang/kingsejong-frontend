@@ -1025,10 +1025,10 @@ export function demoGrade(request: GradeRequest): GradeResponse {
 }
 
 const artwork: Record<string, { thumbnailUrl: string; durationSec: number }> = {
-  'miss-you': { thumbnailUrl: '/assets/figma/3d07b.png', durationSec: 24 },
+  'miss-you': { thumbnailUrl: '/assets/figma/04d6d.png', durationSec: 24 },
   today: { thumbnailUrl: '/assets/figma/01084.png', durationSec: 18 },
-  walk: { thumbnailUrl: '/assets/figma/3d07b.png', durationSec: 27 },
-  'drama-you': { thumbnailUrl: '/assets/figma/547a2.png', durationSec: 21 },
+  walk: { thumbnailUrl: '/assets/figma/04d6d.png', durationSec: 27 },
+  'drama-you': { thumbnailUrl: '/assets/characters/sejong-brush.webp', durationSec: 21 },
   meal: { thumbnailUrl: '/assets/figma/8aa02.png', durationSec: 16 },
 }
 const entries = contents.map((content, index) => ({
