@@ -76,11 +76,11 @@ export function useTastes(mode: TasteItem['mode'], enabled = true) {
     const choices =
       mode === 'kpop'
         ? [
-            { name: '하늘별', imageUrl: '/assets/figma/3d07b.png' },
+            { name: '하늘별', imageUrl: '/assets/figma/04d6d.png' },
             { name: '루나틱', imageUrl: '/assets/figma/01084.png' },
           ]
         : [
-            { name: '서당의 봄', imageUrl: '/assets/figma/547a2.png' },
+            { name: '서당의 봄', imageUrl: '/assets/characters/sejong-brush.webp' },
             { name: '한강 로맨스', imageUrl: '/assets/figma/8aa02.png' },
           ]
     return choices.map(({ name, imageUrl }, index) => ({
