@@ -118,7 +118,7 @@ export function LevelTestScreen({ step }: { step: number }) {
               ? t('띄어 쓸 자리는 한 칸 비워요.')
               : t('따라 쓸 글자 없이, 한 칸에 한 글자씩 써요.')
           }
-          src="/assets/figma/fc462.png"
+          src="/assets/characters/sejong-brush.webp"
           vertical={false}
           characterWidth={120}
           characterHeight={191.8}

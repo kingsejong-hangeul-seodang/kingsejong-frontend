@@ -60,7 +60,7 @@ export default function ModeSelect() {
           className={onboardingStyles.mediaChoiceGuide}
           title={t('무엇으로 쓸까요?')}
           description={t('홈에서 언제든 바꿀 수 있어요.')}
-          src={'/assets/figma/fc462.png'}
+          src={'/assets/characters/sejong-brush.webp'}
           vertical={true}
           characterWidth={200}
           characterHeight={319.6}

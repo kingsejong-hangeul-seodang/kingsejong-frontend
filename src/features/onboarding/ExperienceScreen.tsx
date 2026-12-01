@@ -32,7 +32,7 @@ export default function Experience() {
           className={styles.verticalGuide}
           title={t('한글을 써 본 적 있나요?')}
           description={t('알맞은 곳에서 시작할게요.')}
-          src={'/assets/figma/fc462.png'}
+          src={'/assets/characters/sejong-brush.webp'}
           vertical={true}
           characterWidth={200}
           characterHeight={319.6}

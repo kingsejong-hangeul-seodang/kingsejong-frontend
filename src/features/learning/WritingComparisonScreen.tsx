@@ -91,7 +91,7 @@ export function WritingComparisonScreen({ stage }: { stage: Stage }) {
                 ? t('재생하면 내가 쓴 획과 대응하는 정답 획을 함께 볼 수 있어요.')
                 : t('칸을 누르면 그 글자의 모양을 크게 비교할 수 있어요.')
           }
-          src="/assets/figma/fc462.png"
+          src="/assets/characters/sejong-brush.webp"
           vertical={false}
           characterWidth={120}
           characterHeight={191.8}

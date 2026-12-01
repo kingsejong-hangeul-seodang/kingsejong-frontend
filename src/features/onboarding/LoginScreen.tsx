@@ -38,7 +38,7 @@ export default function Login() {
         <SejongMessage
           className={styles.verticalGuide}
           title={t('로그인 코드를 입력해 주세요')}
-          src={'/assets/figma/fc462.png'}
+          src={'/assets/characters/sejong-brush.webp'}
           vertical={true}
           characterWidth={200}
           characterHeight={319.6}

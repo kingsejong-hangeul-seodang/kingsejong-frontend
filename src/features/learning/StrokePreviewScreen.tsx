@@ -33,7 +33,7 @@ export default function StrokePreview() {
           className={styles.guideMessage}
           title={t('한 획씩 쓰는 순서를 살펴봐요')}
           description={t('글자를 고르고 재생을 눌러 보세요. 본 뒤에는 직접 따라 쓸 수 있어요.')}
-          src="/assets/figma/fc462.png"
+          src="/assets/characters/sejong-brush.webp"
           vertical={false}
           characterWidth={120}
           characterHeight={191.8}
