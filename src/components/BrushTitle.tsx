@@ -8,12 +8,6 @@ const brushTitles = {
   jamo: { src: '/assets/brand/title-jamo.webp', text: '자모 도감', width: 656, height: 192 },
   records: { src: '/assets/brand/title-records.webp', text: '쓰기 기록', width: 648, height: 192 },
   mypage: { src: '/assets/brand/title-mypage.webp', text: '마이페이지', width: 760, height: 192 },
-  growth: {
-    src: '/assets/brand/title-growth.webp',
-    text: '내 킹세종의 성장',
-    width: 1096,
-    height: 192,
-  },
   levelup: { src: '/assets/brand/title-levelup.webp', text: '레벨 업!', width: 521, height: 192 },
 } as const
 

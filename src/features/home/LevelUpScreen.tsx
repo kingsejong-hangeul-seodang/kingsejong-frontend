@@ -46,7 +46,7 @@ export default function LevelUpScreen() {
   return (
     <div className={styles.centeredScreen} data-name="levelup">
       <div className={styles.fullHeightCenteredPage}>
-        <BrushTitle name={active ? 'levelup' : 'growth'} size="hero" align="center" />
+        <BrushTitle name="levelup" size="hero" align="center" />
         <SejongMessage
           className={styles.verticalGuide}
           title={
