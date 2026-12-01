@@ -1,3 +1,10 @@
+/* 동국체 (자주 쓰는 한글 2,350자 + 영문·숫자만 남긴 woff2). 화면 제목처럼 붓글씨 느낌이 필요한 곳에 쓴다 */
+@font-face {
+  font-family: 'Dongguk University';
+  src: url('/fonts/DonggukUniversity-subset.woff2') format('woff2');
+  font-display: swap;
+}
+
 * {
   box-sizing: border-box;
   border-width: 0;

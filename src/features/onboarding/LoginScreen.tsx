@@ -22,7 +22,7 @@ export default function Login() {
   function handleContinue() {
     const code = preferences.code.trim()
     if (!/^[A-Za-z0-9]+(?:-[A-Za-z0-9]+)*$/.test(code)) {
-      notify(t('선생님께 받은 로그인 코드를 입력해 주세요.'))
+      notify(t('로그인 코드를 입력해 주세요.'))
       return
     }
     void enter(code)
@@ -31,10 +31,24 @@ export default function Login() {
     <div className={styles.centeredScreen} data-node-id="67:820" data-name="login — 로그인 코드">
       <AppBar title="" onBack={handleBack} />
       <div className={styles.centeredPage} data-node-id="67:825" data-name="page">
+        <div className={styles.sectionHeader} data-name="hero">
+          <h1 className={onboardingStyles.brushTitle}>
+            {preferences.language === 'English' ? (
+              t('로그인')
+            ) : (
+              <img
+                className={onboardingStyles.brushTitleImage}
+                src="/assets/brand/title-login.webp"
+                alt="로그인"
+                width={600}
+                height={219}
+              />
+            )}
+          </h1>
+        </div>
         <SejongMessage
           className={styles.verticalGuide}
-          title={t('코드를 알려 주세요')}
-          description={t('선생님께 받은 코드를 넣어 주세요.')}
+          title={t('로그인 코드를 입력해 주세요')}
           src={'/assets/figma/fc462.png'}
           vertical={true}
           characterWidth={200}
