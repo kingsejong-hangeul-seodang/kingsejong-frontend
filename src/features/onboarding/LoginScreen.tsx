@@ -1,3 +1,4 @@
+import { BrushTitle } from '@/components/BrushTitle'
 import { useUiText } from '@/app/useUiText'
 import onboardingStyles from '@/features/onboarding/Onboarding.module.css'
 import { useSession } from '@/app/useSession'
@@ -32,19 +33,7 @@ export default function Login() {
       <AppBar title="" onBack={handleBack} />
       <div className={styles.centeredPage} data-node-id="67:825" data-name="page">
         <div className={styles.sectionHeader} data-name="hero">
-          <h1 className={onboardingStyles.brushTitle}>
-            {preferences.language === 'English' ? (
-              t('로그인')
-            ) : (
-              <img
-                className={onboardingStyles.brushTitleImage}
-                src="/assets/brand/title-login.webp"
-                alt="로그인"
-                width={600}
-                height={219}
-              />
-            )}
-          </h1>
+          <BrushTitle name="login" size="hero" align="center" />
         </div>
         <SejongMessage
           className={styles.verticalGuide}

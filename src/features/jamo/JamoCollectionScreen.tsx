@@ -1,3 +1,4 @@
+import { BrushTitle } from '@/components/BrushTitle'
 import { useUiText } from '@/app/useUiText'
 import { JamoTile } from '@/components/ui/JamoTile'
 import { Panel } from '@/components/ui/Panel'
@@ -29,7 +30,7 @@ export default function JamoCollectionScreen() {
   return (
     <div className={styles.screen} data-name="dogam">
       <div className={styles.pageHeader}>
-        <h1 className={styles.heading}>{t('자모 도감')}</h1>
+        <BrushTitle name="jamo" />
         <p className={styles.bodyText}>{t('자모를 누르면 쓰는 순서를 봐요.')}</p>
       </div>
       <div className={styles.pageWithNavigation}>
@@ -46,7 +47,7 @@ export default function JamoCollectionScreen() {
                 {title} {items.length}
               </h2>
             </div>
-            <div className={styles.wrappingGrid}>
+            <div className={styles.wrappingGrid} data-name="jamo-grid">
               {items.map((item) => {
                 const { jamo, name } = item
                 const status = studyApi ? item.mastery : (mastery.get(jamo)?.status ?? 'none')

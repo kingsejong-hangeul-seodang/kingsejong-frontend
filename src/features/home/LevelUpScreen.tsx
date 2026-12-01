@@ -1,3 +1,5 @@
+import { BrushTitle } from '@/components/BrushTitle'
+import { hasFinalConsonant } from '@/utils/korean'
 import { useUiText } from '@/app/useUiText'
 import { useSession } from '@/app/useSession'
 import { navigate } from '@/app/router'
@@ -44,9 +46,14 @@ export default function LevelUpScreen() {
   return (
     <div className={styles.centeredScreen} data-name="levelup">
       <div className={styles.fullHeightCenteredPage}>
+        <BrushTitle name={active ? 'levelup' : 'growth'} size="hero" align="center" />
         <SejongMessage
           className={styles.verticalGuide}
-          title={active ? t('레벨 업! ‘{0}’이 됐어요', name) : t('내 킹세종의 성장')}
+          title={
+            active
+              ? t(hasFinalConsonant(name) ? '‘{0}’이 됐어요' : '‘{0}’가 됐어요', name)
+              : t('지금은 ‘{0}’ 단계예요', levels[levelNo - 1]?.name ?? '')
+          }
           description={t('누적 {0} EXP', exp)}
           src={character}
           vertical

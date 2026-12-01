@@ -1,3 +1,4 @@
+import { BrushTitle } from '@/components/BrushTitle'
 import { useUiText } from '@/app/useUiText'
 import mypageStyles from '@/features/mypage/Mypage.module.css'
 import { ProgressBar } from '@/components/ui/ProgressBar'
@@ -32,9 +33,7 @@ export default function MyPageScreen() {
   return (
     <div className={styles.screen} data-node-id="67:1742" data-name="mypage — 마이페이지">
       <div className={styles.pageHeader} data-node-id="67:1743" data-name="hero">
-        <p className={styles.heading} data-node-id="67:1744">
-          {t('마이페이지')}
-        </p>
+        <BrushTitle name="mypage" />
         <p className={styles.bodyText} data-node-id="67:1745">
           {t('쓸수록 내 킹세종이 멋지게 변해요.')}
         </p>
@@ -45,7 +44,9 @@ export default function MyPageScreen() {
             <div className={mypageStyles.profileCharacter}>
               <img alt="" className={styles.containImage} src={image} />
             </div>
-            <h1 className={styles.singleLineHeading}>{userLevel.name ?? t('내 레벨')}</h1>
+            <h2 className={`${styles.singleLineHeading} ${mypageStyles.levelName}`}>
+              {userLevel.name ?? t('내 레벨')}
+            </h2>
             <p className={mypageStyles.profileCaption}>
               {name ? `${name} · ` : ''}
               {t('연속 학습')} {streak === undefined ? t('확인 중') : t('{0}일째', streak)}

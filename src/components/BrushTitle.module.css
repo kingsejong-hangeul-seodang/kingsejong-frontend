@@ -1,0 +1,30 @@
+.title {
+  margin: 0;
+  color: var(--color-text-1);
+  font-family: var(--font-family-brush);
+  font-weight: 400; /* 동국체는 굵기가 하나 */
+  line-height: 1.1;
+}
+.title[data-size='page'] {
+  font-size: 40px;
+}
+.title[data-size='hero'] {
+  font-size: 56px;
+}
+.title[data-align='center'] {
+  width: 100%;
+  text-align: center;
+}
+.title img {
+  display: block;
+  width: auto;
+}
+.title[data-size='page'] img {
+  height: 48px;
+}
+.title[data-size='hero'] img {
+  height: 72px;
+}
+.title[data-align='center'] img {
+  margin-inline: auto;
+}
