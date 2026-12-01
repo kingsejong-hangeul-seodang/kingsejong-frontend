@@ -31,7 +31,7 @@ export default function Experience() {
         <SejongMessage
           className={styles.verticalGuide}
           title={t('한글을 써 본 적 있나요?')}
-          description={t('동국에게 맞는 곳에서 시작할게요.')}
+          description={t('알맞은 곳에서 시작할게요.')}
           src={'/assets/figma/fc462.png'}
           vertical={true}
           characterWidth={200}

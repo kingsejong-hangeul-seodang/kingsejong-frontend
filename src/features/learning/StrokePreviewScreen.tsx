@@ -56,8 +56,10 @@ export default function StrokePreview() {
             ))}
           </div>
           <p className={styles.secondaryText}>
-            {font === donggukFontName ? t('동국체') : (font ?? t('정답'))}
-            {t('획순을 재생해요.')}
+            {t(
+              '{0} 획순을 재생해요.',
+              font === donggukFontName ? t('동국체') : (font ?? t('정답')),
+            )}
           </p>
           {!loading && missing.length > 0 && (
             <p className={styles.secondaryText} role="status">
