@@ -151,8 +151,9 @@
 }
 
 .subtitle {
-  font-family: var(--font-family-handwriting);
+  font-family: var(--font-family-brush);
   font-size: var(--font-size-title);
+  font-weight: 400; /* 동국체는 굵기가 하나 */
 }
 
 /* 재생 중인 줄에서 지나간 글자 (노래방처럼) */
