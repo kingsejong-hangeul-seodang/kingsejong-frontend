@@ -34,7 +34,6 @@ export default function Login() {
         <SejongMessage
           className={styles.verticalGuide}
           title={t('코드를 알려 주세요')}
-          description={t('선생님께 받은 코드를 넣어 주세요.')}
           src={'/assets/figma/fc462.png'}
           vertical={true}
           characterWidth={200}

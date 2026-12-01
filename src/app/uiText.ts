@@ -276,7 +276,6 @@ const english: Readonly<Partial<Record<string, string>>> = {
   '처리 중': 'Submitting…',
   '로그인 코드를 입력해 주세요.': 'Enter your login code.',
   '코드를 알려 주세요': 'Enter your code',
-  '선생님께 받은 코드를 넣어 주세요.': 'Use the code your teacher gave you.',
   '쓴 글씨를 저장해도 좋아요': 'Save my handwriting',
   '글씨 교정과 학습 기록에만 써요': 'Used for feedback and practice history.',
   '쓴 글씨 저장 동의': 'Consent to saving handwriting',
