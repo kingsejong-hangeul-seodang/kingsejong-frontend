@@ -432,6 +432,14 @@
   width: 100%;
 }
 
+/* 붓글씨 제목 그림 (한국어일 때) */
+.brushTitleImage {
+  display: block;
+  height: 72px;
+  width: auto;
+  margin-inline: auto;
+}
+
 /* 붓글씨 로고 (첫 화면) */
 .brandLogo {
   display: block;
