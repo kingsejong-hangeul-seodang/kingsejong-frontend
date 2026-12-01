@@ -13,7 +13,7 @@ export function PracticePaper({
 }: {
   count: number
   columns?: number
-  cellSize?: 72 | 96 | 144
+  cellSize?: number
   groups?: readonly number[] | undefined
   renderGuide?: ((index: number) => ReactNode) | undefined
 }) {
@@ -26,7 +26,8 @@ export function PracticePaper({
         columns={columns}
         cellSize={cellSize}
         groups={groups}
-        groupGap={groups && groups.length > 1 ? cellSize : undefined}
+        // 띄어 쓰는 자리 간격. 칸을 키워도 묶음 사이가 너무 벌어지지 않게 96px까지만
+        groupGap={groups && groups.length > 1 ? Math.min(cellSize, 96) : undefined}
         caption={
           <p role="status" aria-live="polite">
             {t('{0}칸 중 {1}칸을 썼어요', count, Math.min(written, count))}

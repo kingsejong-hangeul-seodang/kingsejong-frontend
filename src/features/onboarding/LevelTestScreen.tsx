@@ -126,7 +126,7 @@ export function LevelTestScreen({ step }: { step: number }) {
         <PracticePaper
           count={task.cellCount}
           columns={Math.min(10, task.cellCount)}
-          cellSize={step === 2 ? 72 : 144}
+          cellSize={step === 2 ? 96 : 200}
           groups={task.wordGroups ?? undefined}
         />
         <WritingTools />
