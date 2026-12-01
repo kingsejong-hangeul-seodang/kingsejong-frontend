@@ -3,8 +3,13 @@ import styles from '@/components/SejongMessage.module.css'
 
 // 그림 가운데와 캐릭터 몸 가운데의 차이 (그림 너비 대비 %). 붓을 든 손이 왼쪽으로 나와 있어서
 // 세로로 놓을 때 몸(발)이 말풍선 꼬리 위에 오도록 그림을 이만큼 옮긴다
+// (발 가운데 기준으로 잰 값. 새 캐릭터 그림을 세로 말풍선에 쓰면 여기 더한다)
 const bodyOffset: Record<string, number> = {
   '/assets/figma/fc462.png': -12.4,
+  '/assets/figma/04d6d.png': -5.1,
+  '/assets/figma/cd9d4.png': -13.7,
+  '/assets/figma/df22d.png': -10.3,
+  '/assets/characters/king-sejong-complete.png': -1.1,
 }
 export function SejongMessage({
   title,
