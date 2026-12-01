@@ -25,7 +25,7 @@ export default function Lang() {
             src="/assets/brand/logo-vertical.webp"
             alt="킹세종 한글서당"
             width={600}
-            height={455}
+            height={370}
           />
         </div>
         <SejongMessage

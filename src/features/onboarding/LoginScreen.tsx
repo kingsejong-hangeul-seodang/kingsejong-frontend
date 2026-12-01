@@ -31,6 +31,15 @@ export default function Login() {
     <div className={styles.centeredScreen} data-node-id="67:820" data-name="login — 로그인 코드">
       <AppBar title="" onBack={handleBack} />
       <div className={styles.centeredPage} data-node-id="67:825" data-name="page">
+        <div className={styles.sectionHeader} data-name="hero">
+          <img
+            className={onboardingStyles.brandLogo}
+            src="/assets/brand/logo-vertical.webp"
+            alt="킹세종 한글서당"
+            width={600}
+            height={370}
+          />
+        </div>
         <SejongMessage
           className={styles.verticalGuide}
           title={t('코드를 알려 주세요')}
