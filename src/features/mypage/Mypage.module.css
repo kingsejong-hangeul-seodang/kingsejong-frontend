@@ -61,3 +61,8 @@
   line-height: 1.2;
   white-space: nowrap;
 }
+
+/* 킹세종은 상자 아래(발)에 붙인다 */
+.profileImage {
+  object-position: center bottom;
+}

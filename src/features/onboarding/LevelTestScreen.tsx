@@ -108,7 +108,7 @@ export function LevelTestScreen({ step }: { step: number }) {
             ))}
           </div>
           <p className={styles.controlLabel}>{t('3단계 중 {0}단계', step + 1)}</p>
-          <p className={styles.singleLineHeading}>{task.title}</p>
+          <p className={styles.singleLineHeading}>{t(task.title)}</p>
         </div>
         <SejongMessage
           className={styles.guideMessage}
@@ -138,7 +138,7 @@ export function LevelTestScreen({ step }: { step: number }) {
                   <p className={styles.stepNumberText}>{index + 1}</p>
                 </div>
                 <p className={styles.stepText}>
-                  {task.title}
+                  {t(task.title)}
                   {index === step ? t('· 지금') : ''}
                 </p>
                 {testDrafts[index] && index !== step && <Badge tone="success">{t('완료')}</Badge>}

@@ -21,6 +21,16 @@ const english: Readonly<Partial<Record<string, string>>> = {
   '홈 · 기본 연습': 'Home · Basics',
   '레벨 업': 'Level up',
   '레벨 업!': 'Level up!',
+  // 레벨 테스트 단계 이름 (서버 LevelTestCatalog)
+  '가나다 쓰기': 'Write 가나다',
+  '단어 쓰기': 'Write a word',
+  '짧은 문장 쓰기': 'Write a short sentence',
+  // 레벨 이름 (src/data/levels.ts, 서버 reward.level.name)
+  '서당 입문': 'Seodang Novice',
+  '성균관 유생': 'Sungkyunkwan Student',
+  '집현전 학사': 'Jiphyeonjeon Scholar',
+  대제학: 'Chief Scholar',
+  킹세종: 'King Sejong',
   '홈 · 레벨 업 뒤': 'Home · After leveling up',
   마이페이지: 'My page',
   '클립 보기': 'Watch clip',

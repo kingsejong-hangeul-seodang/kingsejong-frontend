@@ -1,3 +1,4 @@
+import { characterShift } from '@/data/characterArt'
 import { BrushTitle } from '@/components/BrushTitle'
 import { useUiText } from '@/app/useUiText'
 import mypageStyles from '@/features/mypage/Mypage.module.css'
@@ -42,9 +43,16 @@ export default function MyPageScreen() {
         {userLevel ? (
           <div className={mypageStyles.profileCard}>
             <div className={mypageStyles.profileCharacter}>
-              <img alt="" className={styles.containImage} src={image} />
+              <img
+                alt=""
+                className={`${styles.containImage} ${mypageStyles.profileImage}`}
+                src={image}
+                style={{ transform: `translateX(${characterShift(image)}%)` }}
+              />
             </div>
-            <h2 className={mypageStyles.levelName}>{userLevel.name ?? t('내 레벨')}</h2>
+            <h2 className={mypageStyles.levelName}>
+              {userLevel.name ? t(userLevel.name) : t('내 레벨')}
+            </h2>
             <p className={mypageStyles.profileCaption}>
               {name ? `${name} · ` : ''}
               {t('연속 학습')} {streak === undefined ? t('확인 중') : t('{0}일째', streak)}
@@ -61,7 +69,7 @@ export default function MyPageScreen() {
               {userLevel.exp.toLocaleString('ko-KR')} EXP
               {userLevel.nextLevelExp != null &&
                 ` / ${userLevel.nextLevelExp.toLocaleString('ko-KR')} EXP`}
-              {nextLevel && t('· 다음 레벨 {0}', nextLevel.name)}
+              {nextLevel && t('· 다음 레벨 {0}', t(nextLevel.name))}
             </p>
           </div>
         ) : (

@@ -51,8 +51,8 @@ export default function LevelUpScreen() {
           className={styles.verticalGuide}
           title={
             active
-              ? t(hasFinalConsonant(name) ? '‘{0}’이 됐어요' : '‘{0}’가 됐어요', name)
-              : t('지금은 ‘{0}’ 단계예요', levels[levelNo - 1]?.name ?? '')
+              ? t(hasFinalConsonant(name) ? '‘{0}’이 됐어요' : '‘{0}’가 됐어요', t(name ?? ''))
+              : t('지금은 ‘{0}’ 단계예요', t(levels[levelNo - 1]?.name ?? ''))
           }
           description={t('누적 {0} EXP', exp)}
           src={character}
