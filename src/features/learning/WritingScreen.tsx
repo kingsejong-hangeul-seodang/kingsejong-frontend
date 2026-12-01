@@ -1,3 +1,4 @@
+import { lineTranslation } from '@/data/answerMeaning'
 import { useUiText } from '@/app/useUiText'
 import { useWritingSubmission } from './hooks/useWritingSubmission'
 import { useEffect, useState } from 'react'
@@ -79,6 +80,8 @@ function WritingTask({ stage, task }: { stage: Stage; task: LearningTask }) {
   const { handleSubmit, submitting } = useWritingSubmission(stage, task)
   const cells = targetCells(target, stage)
   const isBeginner = writeMode === 'trace'
+  // 뜻 칩: 초보는 늘, 그 외에는 자막 줄 번역이 화면에 없을 때만 (같은 영어가 두 번 나오지 않게)
+  const showMeaning = Boolean(content.meaning) && (isBeginner || !lineTranslation(content, target))
   const dictation = writeMode === 'dictation'
   const clipKind = content.mode === 'basic' ? null : content.mode
   const speech = usePracticeSpeech(task.speech?.text ?? target, task.speech?.lang)
@@ -166,7 +169,7 @@ function WritingTask({ stage, task }: { stage: Stage; task: LearningTask }) {
           <h2 className={styles.heading}>{dictation ? t('들은 문장을 써 보세요') : target}</h2>
           {!dictation && (
             <div className={learningStyles.taskChips}>
-              {isBeginner && content.meaning && (
+              {showMeaning && (
                 <span className={learningStyles.meaning}>
                   <span className={styles.secondaryText}>{t('뜻')}</span> {content.meaning}
                 </span>
