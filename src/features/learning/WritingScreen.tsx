@@ -83,6 +83,8 @@ function WritingTask({ stage, task }: { stage: Stage; task: LearningTask }) {
   // 뜻 칩: 초보는 늘, 그 외에는 자막 줄 번역이 화면에 없을 때만 (같은 영어가 두 번 나오지 않게)
   const showMeaning = Boolean(content.meaning) && (isBeginner || !lineTranslation(content, target))
   const dictation = writeMode === 'dictation'
+  // 고수(받아쓰기)는 원고지가 10칸 단위라 몇 자인지 따로 알려 준다
+  const letters = cells.filter((char) => char !== ' ').length
   const clipKind = content.mode === 'basic' ? null : content.mode
   const speech = usePracticeSpeech(task.speech?.text ?? target, task.speech?.lang)
   const guideFont = useGuideFont(isBeginner || (clipKind !== null && !dictation))
@@ -167,6 +169,13 @@ function WritingTask({ stage, task }: { stage: Stage; task: LearningTask }) {
         )}
         <div className={learningStyles.task}>
           <h2 className={styles.heading}>{dictation ? t('들은 문장을 써 보세요') : target}</h2>
+          {dictation && (
+            <div className={learningStyles.taskChips}>
+              <span className={learningStyles.meaning}>
+                {t('{0}글자 · 띄어쓰기 포함 {1}칸', letters, cells.length)}
+              </span>
+            </div>
+          )}
           {!dictation && (
             <div className={learningStyles.taskChips}>
               {showMeaning && (

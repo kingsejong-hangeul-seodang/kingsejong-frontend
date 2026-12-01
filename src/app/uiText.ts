@@ -353,6 +353,7 @@ const english: Readonly<Partial<Record<string, string>>> = {
   '다음 레벨까지 {0} EXP': '{0} EXP to the next level',
   '기본 듣기 연습 {0}': 'Listening practice {0}',
   '{0}칸': '{0} boxes',
+  '{0}글자 · 띄어쓰기 포함 {1}칸': '{0} letters · {1} boxes with spaces',
   '{0}어절 · {1}칸': '{0} words · {1} boxes',
   '{0} 연습': 'Practice: {0}',
   '‘{0}’이 됐어요': 'You reached “{0}”',
