@@ -83,7 +83,8 @@ function WritingTask({ stage, task }: { stage: Stage; task: LearningTask }) {
   const clipKind = content.mode === 'basic' ? null : content.mode
   const speech = usePracticeSpeech(task.speech?.text ?? target, task.speech?.lang)
   const guideFont = useGuideFont(isBeginner || (clipKind !== null && !dictation))
-  const cellSize = isBeginner ? 144 : stage === 'mid' ? 96 : 72
+  // 아이패드 펜슬로 쓰기 편하게 최대 크기를 키운다 (화면이 좁으면 원고지가 알아서 줄인다)
+  const cellSize = isBeginner ? 200 : stage === 'mid' ? 128 : 96
   const instruction = dictation
     ? t('띄어 쓸 자리는 한 칸 비워요')
     : isBeginner

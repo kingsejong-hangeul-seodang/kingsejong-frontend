@@ -117,15 +117,13 @@ export function HomeScreen({ mode }: { mode: Mode }) {
       data-node-id={mode === 'pop' ? '67:1259' : mode === 'drama' ? '67:1388' : basic.nodeId}
     >
       <div className={homeStyles.header} data-name="home-head">
-        <div className={homeStyles.logo}>
-          <div className={homeStyles.logoInset}>
-            <img
-              alt={t('킹세종 한글서당')}
-              className={styles.fullSizeImage}
-              src="/assets/figma/ffde0.svg"
-            />
-          </div>
-        </div>
+        <img
+          className={homeStyles.logo}
+          alt={t('킹세종 한글서당')}
+          src="/assets/brand/logo-horizontal.webp"
+          width={960}
+          height={200}
+        />
         <div className={homeStyles.stageControl}>
           <p className={styles.controlLabel}>{t('난이도')}</p>
           <StageSelector
@@ -166,7 +164,7 @@ export function HomeScreen({ mode }: { mode: Mode }) {
           <StatCard
             className={homeStyles.statCard}
             label={t('레벨 · 내 킹세종 보기')}
-            value={userLevel?.name ?? '—'}
+            value={userLevel?.name ? t(userLevel.name) : '—'}
             onClick={handleMypage}
           />
           {userLevel && (

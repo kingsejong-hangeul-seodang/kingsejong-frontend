@@ -1,9 +1,11 @@
 import type { CSSProperties } from 'react'
 import styles from '@/components/SejongMessage.module.css'
+import { characterRatio, characterShift } from '@/data/characterArt'
+
 export function SejongMessage({
   title,
   description,
-  src = '/assets/figma/fc462.png',
+  src = '/assets/characters/sejong-brush.webp',
   vertical = false,
   characterWidth = 120,
   characterHeight = 191.8,
@@ -25,7 +27,8 @@ export function SejongMessage({
       style={
         {
           '--character-width': `${characterWidth}px`,
-          '--character-height': `${characterHeight}px`,
+          '--character-height': `${(characterRatio(src) ?? characterHeight / characterWidth) * characterWidth}px`,
+          '--character-shift': `${vertical ? characterShift(src) : 0}%`,
         } as CSSProperties
       }
     >

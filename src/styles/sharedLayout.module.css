@@ -13,9 +13,3 @@
   flex-direction: column;
   gap: var(--space-stack-s);
 }
-.wordmark {
-  height: 33.6px;
-  position: relative;
-  flex-shrink: 0;
-  width: 100%;
-}

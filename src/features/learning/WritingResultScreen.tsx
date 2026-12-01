@@ -158,8 +158,9 @@ export function WritingResultScreen({ stage }: { stage?: Stage }) {
           <div className={styles.panel}>
             {stub && <p className={styles.secondaryText}>{t('테스트 제출 보상')}</p>}
             <p className={styles.sectionTitle}>
-              {reward.expGained > 0 && `+${reward.expGained} EXP · `}
-              {reward.level.name} {t('· 누적 {0} EXP', reward.level.exp)}
+              {/* 받은 경험치는 아래 배지에 나오니, 배지가 없을 때만 여기 쓴다 */}
+              {reward.items.length === 0 && reward.expGained > 0 && `+${reward.expGained} EXP · `}
+              {t(reward.level.name)} {t('· 누적 {0} EXP', reward.level.exp)}
             </p>
             {reward.items.length > 0 && (
               <ul className={learningStyles.rewardBadges}>

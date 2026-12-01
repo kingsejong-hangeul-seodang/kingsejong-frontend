@@ -2,7 +2,7 @@ export const levels = [
   {
     name: '서당 입문',
     exp: 0,
-    image: '/assets/figma/cd9d4.png',
+    image: '/assets/characters/sejong-brush.webp',
   },
   {
     name: '성균관 유생',

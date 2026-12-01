@@ -90,18 +90,45 @@
 
 .playButton {
   position: absolute;
-  inset: 50% auto auto 68%;
-  transform: translate(-50%, -50%);
+  inset: 0;
   display: grid;
   place-items: center;
-  width: 64px;
-  height: 64px;
   padding: 0;
   border: 0;
-  border-radius: var(--radius-pill);
-  background: var(--color-surface);
-  box-shadow: 0 8px 18px rgb(40 34 27 / 14%);
+  background: transparent;
   cursor: pointer;
+}
+
+/* 유튜브처럼 반투명 검은 원 + 흰 삼각형 */
+.playIcon {
+  position: relative;
+  width: 64px;
+  height: 64px;
+  border-radius: var(--radius-pill);
+  background: rgb(20 16 12 / 55%);
+  backdrop-filter: blur(4px);
+  transition: background-color 0.15s;
+}
+.playIcon::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 54%;
+  transform: translate(-50%, -50%);
+  border-style: solid;
+  border-width: 12px 0 12px 20px;
+  border-color: transparent transparent transparent #fff;
+}
+.playButton:hover .playIcon,
+.playButton:focus-visible .playIcon {
+  background: rgb(20 16 12 / 72%);
+}
+
+/* 썸네일이 없어 킹세종 그림을 왼쪽에 둔 경우는 오른쪽 빈자리에 */
+.clipMedia[data-illustration] .playButton,
+.clipMedia:has(.image[data-fallback='true']) .playButton {
+  justify-items: end;
+  padding-right: 24%;
 }
 
 .caption {
@@ -151,8 +178,9 @@
 }
 
 .subtitle {
-  font-family: var(--font-family-handwriting);
+  font-family: var(--font-family-brush);
   font-size: var(--font-size-title);
+  font-weight: 400; /* 동국체는 굵기가 하나 */
 }
 
 /* 재생 중인 줄에서 지나간 글자 (노래방처럼) */

@@ -48,3 +48,21 @@
   flex-shrink: 0;
   width: 100%;
 }
+
+/* 레벨 이름 (동국체) */
+.levelName {
+  position: relative;
+  flex-shrink: 0;
+  margin: 0;
+  color: var(--color-text-1);
+  font-family: var(--font-family-brush);
+  font-size: 34px;
+  font-weight: 400;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+/* 킹세종은 상자 아래(발)에 붙인다 */
+.profileImage {
+  object-position: center bottom;
+}

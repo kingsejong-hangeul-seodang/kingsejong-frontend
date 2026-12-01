@@ -108,7 +108,7 @@ export function LevelTestScreen({ step }: { step: number }) {
             ))}
           </div>
           <p className={styles.controlLabel}>{t('3단계 중 {0}단계', step + 1)}</p>
-          <p className={styles.singleLineHeading}>{task.title}</p>
+          <p className={styles.singleLineHeading}>{t(task.title)}</p>
         </div>
         <SejongMessage
           className={styles.guideMessage}
@@ -118,7 +118,7 @@ export function LevelTestScreen({ step }: { step: number }) {
               ? t('띄어 쓸 자리는 한 칸 비워요.')
               : t('따라 쓸 글자 없이, 한 칸에 한 글자씩 써요.')
           }
-          src="/assets/figma/fc462.png"
+          src="/assets/characters/sejong-brush.webp"
           vertical={false}
           characterWidth={120}
           characterHeight={191.8}
@@ -126,7 +126,7 @@ export function LevelTestScreen({ step }: { step: number }) {
         <PracticePaper
           count={task.cellCount}
           columns={Math.min(10, task.cellCount)}
-          cellSize={step === 2 ? 72 : 144}
+          cellSize={step === 2 ? 96 : 200}
           groups={task.wordGroups ?? undefined}
         />
         <WritingTools />
@@ -138,7 +138,7 @@ export function LevelTestScreen({ step }: { step: number }) {
                   <p className={styles.stepNumberText}>{index + 1}</p>
                 </div>
                 <p className={styles.stepText}>
-                  {task.title}
+                  {t(task.title)}
                   {index === step ? t('· 지금') : ''}
                 </p>
                 {testDrafts[index] && index !== step && <Badge tone="success">{t('완료')}</Badge>}
