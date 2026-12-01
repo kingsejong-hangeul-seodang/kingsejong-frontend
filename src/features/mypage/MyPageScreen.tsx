@@ -44,9 +44,7 @@ export default function MyPageScreen() {
             <div className={mypageStyles.profileCharacter}>
               <img alt="" className={styles.containImage} src={image} />
             </div>
-            <h2 className={`${styles.singleLineHeading} ${mypageStyles.levelName}`}>
-              {userLevel.name ?? t('내 레벨')}
-            </h2>
+            <h2 className={mypageStyles.levelName}>{userLevel.name ?? t('내 레벨')}</h2>
             <p className={mypageStyles.profileCaption}>
               {name ? `${name} · ` : ''}
               {t('연속 학습')} {streak === undefined ? t('확인 중') : t('{0}일째', streak)}
