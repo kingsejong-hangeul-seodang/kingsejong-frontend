@@ -32,17 +32,11 @@ export default function Login() {
       <AppBar title="" onBack={handleBack} />
       <div className={styles.centeredPage} data-node-id="67:825" data-name="page">
         <div className={styles.sectionHeader} data-name="hero">
-          <img
-            className={onboardingStyles.brandLogo}
-            src="/assets/brand/logo-vertical.webp"
-            alt="킹세종 한글서당"
-            width={600}
-            height={370}
-          />
+          <h1 className={onboardingStyles.brushTitle}>{t('로그인')}</h1>
         </div>
         <SejongMessage
           className={styles.verticalGuide}
-          title={t('코드를 알려 주세요')}
+          title={t('로그인 코드를 입력해 주세요')}
           src={'/assets/figma/fc462.png'}
           vertical={true}
           characterWidth={200}

@@ -420,6 +420,18 @@
   border-color: var(--color-brand);
 }
 
+/* 동국체 화면 제목 (로그인) */
+.brushTitle {
+  margin: 0;
+  font-family: var(--font-family-brush);
+  font-size: 56px;
+  font-weight: 400;
+  line-height: 1.1;
+  color: var(--color-text-1);
+  text-align: center;
+  width: 100%;
+}
+
 /* 붓글씨 로고 (첫 화면) */
 .brandLogo {
   display: block;
