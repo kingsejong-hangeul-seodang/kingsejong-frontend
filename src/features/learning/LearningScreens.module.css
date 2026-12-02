@@ -255,3 +255,10 @@
   position: relative;
   flex-shrink: 0;
 }
+
+/* 쓰기 화면은 펜슬이 원고지 밖으로 나가도 글자가 선택되지 않게 */
+.writingScreen {
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+}

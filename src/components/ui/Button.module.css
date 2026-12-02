@@ -1,4 +1,8 @@
 .button {
+  /* 애플펜슬로 쓰다가 버튼 글자가 선택(드래그)되지 않게 */
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
   display: inline-flex;
   align-items: center;
   justify-content: center;

@@ -41,8 +41,10 @@ export function useWritingSubmission(stage: Stage, task: LearningTask) {
     await writing.submit(async () => {
       try {
         const submittedCells = writing.snapshot()
-        if (!submittedCells.some((cell) => cell.strokes.length))
-          throw new Error(t('한 글자 이상 써 주세요.'))
+        if (!submittedCells.some((cell) => cell.strokes.length)) {
+          notify(t('한 글자 이상 써 주세요.'), 1000)
+          return
+        }
         const request = makeGradeRequest(
           stage,
           target,
