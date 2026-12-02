@@ -39,11 +39,7 @@ export default function Stroke() {
   const gradedCell = cell ? grade?.cells.find((item) => item.index === index) : undefined
   const reference = strokes[jamo] ?? []
   const count = reference.length
-  const timeline = createStrokeReplay(
-    cell ? [cell] : [],
-    [reference],
-    gradedCell && { cells: [{ index: 0, strokeMap: gradedCell.strokeMap }] },
-  )
+  const timeline = createStrokeReplay(cell ? [cell] : [], [reference])
   const replay = useReplay(timeline.length * strokeReplayStepMs)
   const step = replay.position * timeline.length
   const answerProgress = strokeProgress(timeline.answer[0] ?? [], step)
@@ -79,9 +75,7 @@ export default function Stroke() {
               </StrokeDiagram>
               <p className={styles.secondaryText}>
                 {count
-                  ? cell?.strokes.length
-                    ? t('대응하는 정답 획')
-                    : t('바른 순서')
+                  ? t('바른 순서')
                   : guideFont?.bounds[jamo]
                     ? t('동국체 글씨')
                     : t('글자 모양')}
