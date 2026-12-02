@@ -1,3 +1,4 @@
+import { useState } from 'react'
 import { BrushTitle } from '@/components/BrushTitle'
 import { hasFinalConsonant } from '@/utils/korean'
 import { useUiText } from '@/app/useUiText'
@@ -23,7 +24,7 @@ export default function LevelUpScreen() {
   const { draft, saveDraft, preferences } = useSession()
   const { goNext, label } = useNextContent()
   const reward = draft?.reward
-  const previewLevel = getPreviewLevel()
+  const [previewLevel, setPreviewLevel] = useState(getPreviewLevel)
   const active = previewLevel !== undefined || (reward?.leveledUp ?? false)
   const levelNo =
     previewLevel ??
@@ -47,6 +48,25 @@ export default function LevelUpScreen() {
     <div className={styles.centeredScreen} data-name="levelup">
       <div className={styles.fullHeightCenteredPage}>
         <BrushTitle name="levelup" size="hero" align="center" />
+        {import.meta.env.DEV && previewLevel !== undefined && (
+          <Panel className={styles.narrowPanel}>
+            <div className={styles.wrappingGrid} role="group" aria-label={t('레벨 업')}>
+              {levels.slice(1).map(({ name }, index) => {
+                const level = index + 2
+                return (
+                  <Button
+                    key={level}
+                    variant={level === previewLevel ? 'primary' : 'secondary'}
+                    aria-pressed={level === previewLevel}
+                    onClick={() => setPreviewLevel(level)}
+                  >
+                    Lv. {level} · {t(name)}
+                  </Button>
+                )
+              })}
+            </div>
+          </Panel>
+        )}
         <SejongMessage
           className={styles.verticalGuide}
           title={
