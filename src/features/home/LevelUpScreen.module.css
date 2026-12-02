@@ -1,0 +1,19 @@
+.evolution {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: center;
+  gap: var(--space-stack-s);
+  width: 100%;
+}
+
+.evolution img {
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  object-fit: contain;
+}
+
+.evolution span {
+  color: var(--color-text-2);
+  font-size: 28px;
+  line-height: 1;
+}

@@ -10,6 +10,7 @@ import { Panel } from '@/components/ui/Panel'
 import { SejongMessage } from '@/components/SejongMessage'
 import { Button } from '@/components/ui/Button'
 import styles from '@/styles/screens.module.css'
+import levelUpStyles from './LevelUpScreen.module.css'
 
 function getPreviewLevel() {
   if (!import.meta.env.DEV) return undefined
@@ -82,10 +83,10 @@ export default function LevelUpScreen() {
         />
         {previous && (
           <Panel className={styles.narrowPanel}>
-            <div className={styles.wrappingGrid}>
-              <img src={previous} alt={t('이전 킹세종')} width={80} height={100} />
+            <div className={levelUpStyles.evolution}>
+              <img src={previous} alt={t('이전 킹세종')} />
               <span aria-hidden="true">→</span>
-              <img src={character} alt={t('성장한 킹세종')} width={80} height={100} />
+              <img src={character} alt={t('성장한 킹세종')} />
             </div>
           </Panel>
         )}
