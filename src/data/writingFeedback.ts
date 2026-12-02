@@ -25,21 +25,16 @@ export function feedbackMarks(draft: WritingDraft, detailed = false): Mark[] {
   const { stage, cells } = draft
   const grade = visibleGrade(draft.grade)
   const marks: Mark[] = cells.map(() => 'none')
-  if (!grade || (!detailed && stage === 'pro')) return marks
-  if (
-    !detailed &&
-    stage === 'mid' &&
-    grade.correct &&
-    grade.cells.some((cell) => cell.mark === 'stroke')
-  )
-    return marks
+  if (!grade) return marks
 
   for (const cell of grade.cells) marks[cell.index] = cell.mark
   for (const item of grade.alignment) {
     if (item.cellIndex != null && (item.mark === 'char' || item.mark === 'spacing'))
       marks[item.cellIndex] = item.mark
   }
-  return marks
+  return !detailed && stage === 'pro'
+    ? marks.map((mark) => (mark === 'stroke' ? mark : 'none'))
+    : marks
 }
 
 export function retryCellIndexes(draft: WritingDraft): number[] {
