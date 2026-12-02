@@ -199,6 +199,12 @@ const english: Readonly<Partial<Record<string, string>>> = {
   기록으로: 'Back to history',
   다음으로: 'Next',
   '글자와 띄어쓰기는 모두 맞았어요': 'The characters and spacing are correct',
+  '쓰는 순서가 틀렸어요': 'The stroke order is incorrect.',
+  '틀린 곳이 있어요': 'Some parts are incorrect.',
+  '정답 보기에서 내가 쓴 순서와 바른 획순을 비교해 보세요.':
+    'Open the reference to compare your stroke order with the correct order.',
+  '글자 보상': 'Character accuracy reward',
+  '글자·띄어쓰기 보상': 'Character and spacing accuracy reward',
   결과: 'Results',
   '띄어쓰기까지 다 맞았어요!': 'You got the spacing right, too!',
   '글자는 다 맞았어요!': 'All the characters are correct!',
