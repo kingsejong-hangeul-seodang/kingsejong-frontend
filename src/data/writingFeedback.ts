@@ -39,16 +39,6 @@ export function feedbackMarks(draft: WritingDraft, detailed = false): Mark[] {
     if (item.cellIndex != null && (item.mark === 'char' || item.mark === 'spacing'))
       marks[item.cellIndex] = item.mark
   }
-  if (stage !== 'mid') return marks
-
-  for (const word of grade.words) {
-    const incorrect =
-      !word.correct ||
-      word.cellIndexes.some((index) => marks[index] === 'char' || marks[index] === 'spacing')
-    if (incorrect) {
-      for (const index of word.cellIndexes) marks[index] = 'char'
-    }
-  }
   return marks
 }
 

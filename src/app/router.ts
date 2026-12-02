@@ -6,6 +6,12 @@ export function isScreen(value: string): value is ScreenName {
 }
 function currentScreen(): ScreenName {
   const route = window.location.hash.replace(/^#\/?/, '')
+  if (
+    !route &&
+    import.meta.env.DEV &&
+    new URLSearchParams(window.location.search).has('levelupPreview')
+  )
+    return 'levelup'
   return isScreen(route) ? route : 'lang'
 }
 function subscribe(listener: () => void) {
