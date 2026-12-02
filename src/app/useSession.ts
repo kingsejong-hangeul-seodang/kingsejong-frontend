@@ -11,7 +11,7 @@ export const SessionContext = createContext<{
   preferences: Preferences
   update: (value: Partial<Preferences>) => void
   notice: string
-  notify: (value: string) => void
+  notify: (value: string, hideAfterMs?: number) => void
   accessToken: string | null
   accountId: number | null
   setAccessToken: (token: string | null, accountId?: number) => void

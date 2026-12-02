@@ -42,8 +42,10 @@ export function LevelTestScreen({ step }: { step: number }) {
     await writing.submit(async () => {
       try {
         const cells = writing.snapshot()
-        if (!cells.some((cell) => cell.strokes.length))
-          throw new Error(t('한 글자 이상 써 주세요.'))
+        if (!cells.some((cell) => cell.strokes.length)) {
+          notify(t('한 글자 이상 써 주세요.'), 1000)
+          return
+        }
         const request = makeGradeRequest(
           task.stage,
           task.target,

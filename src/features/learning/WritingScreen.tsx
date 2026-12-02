@@ -119,7 +119,11 @@ function WritingTask({ stage, task }: { stage: Stage; task: LearningTask }) {
   }
 
   return (
-    <div className={styles.screen} data-name={`write-${stage}`} data-node-id={nodeId}>
+    <div
+      className={`${styles.screen} ${learningStyles.writingScreen}`}
+      data-name={`write-${stage}`}
+      data-node-id={nodeId}
+    >
       <AppBar onBack={handleBack} title={title} />
       <div className={styles.pageContent} data-name="page">
         {clipKind && (

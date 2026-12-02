@@ -61,7 +61,19 @@ function restore(): Preferences {
 }
 export function SessionProvider({ screen, children }: { screen: ScreenName; children: ReactNode }) {
   const [preferences, setPreferences] = useState(restore)
-  const [notice, notify] = useState('')
+  const [notice, setNotice] = useState('')
+  const noticeTimer = useRef<number | undefined>(undefined)
+  // hideAfterMs 를 주면 그 시간 뒤에 알림을 저절로 닫는다 (그사이 다른 알림이 오면 그 알림은 그대로 둔다)
+  const notify = useCallback((value: string, hideAfterMs?: number) => {
+    window.clearTimeout(noticeTimer.current)
+    noticeTimer.current = undefined
+    setNotice(value)
+    if (value && hideAfterMs)
+      noticeTimer.current = window.setTimeout(() => {
+        noticeTimer.current = undefined
+        setNotice('')
+      }, hideAfterMs)
+  }, [])
   const [authentication, setAuthentication] = useState<{
     token: string
     accountId: number | null
@@ -90,7 +102,7 @@ export function SessionProvider({ screen, children }: { screen: ScreenName; chil
           replaceScreen('login')
         },
       }),
-    [preferences.language, setAccessToken],
+    [notify, preferences.language, setAccessToken],
   )
   const catalog = useMemo(() => {
     // Each authenticated session owns its cache.

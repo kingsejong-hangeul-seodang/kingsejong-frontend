@@ -9,7 +9,7 @@ import { AppBar } from '@/components/ui/AppBar'
 import styles from '@/styles/screens.module.css'
 import { LogoutButton } from './components/LogoutButton'
 import { useSession } from '@/app/useSession'
-import { useProfile } from '@/hooks/useStudy'
+import { useProfile, useTastes } from '@/hooks/useStudy'
 import { useSavePreferences } from '@/hooks/useSavePreferences'
 import { backend, studyApi } from '@/api/api'
 
@@ -20,6 +20,9 @@ export default function Settings() {
   const { preferences, notify, setSettingsOrigin } = useSession()
   const savePreferences = useSavePreferences()
   const profile = useProfile()
+  // 고른 가수는 서버 취향 목록에서 읽는다 (preferences.singer 는 데모용 기본값이라 실제 선택과 다르다)
+  const tastes = useTastes('kpop', !backend || Boolean(studyApi))
+  const singer = tastes.data?.find((item) => item.selected)?.name ?? ''
   const information = [profile.data?.name, profile.data?.loginCode ?? preferences.code]
     .filter(Boolean)
     .join(' · ')
@@ -83,7 +86,11 @@ export default function Settings() {
                 className={settingsStyles.settingsRow}
                 data-node-id="67:3005"
                 data-name="row"
-                label={t('좋아하는 가수 다시 고르기 {0}', preferences.singer)}
+                label={
+                  singer
+                    ? t('좋아하는 가수 다시 고르기 {0}', singer)
+                    : t('좋아하는 가수 다시 고르기')
+                }
                 onClick={handleChooseSinger}
               >
                 <div
@@ -97,7 +104,7 @@ export default function Settings() {
                 </div>
                 <div className={styles.rowTrailing} data-node-id="67:3008" data-name="row-trail">
                   <p className={styles.secondaryText} data-node-id="67:3009">
-                    {preferences.singer}
+                    {singer}
                   </p>
                   <div className={styles.rowIcon} data-node-id="67:3010" data-name="icon">
                     <img alt="" className={styles.fillImage} src={imgIcon1} />
