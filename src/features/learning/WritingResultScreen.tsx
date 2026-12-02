@@ -132,7 +132,7 @@ export function WritingResultScreen({ stage }: { stage?: Stage }) {
               {!grade.correct && (
                 <p className={styles.secondaryText}>
                   {currentStage === 'mid'
-                    ? t('빨간 상자가 다른 어절이에요')
+                    ? t('빨간 상자 — 글자가 달라요')
                     : t('글자나 띄어쓰기 중 다른 곳이 있어요')}
                 </p>
               )}
