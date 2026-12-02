@@ -117,8 +117,23 @@
   flex: 0 0 56px;
 }
 
-.resultStatus[data-correct='false'] > span {
+.resultStatus[data-outcome='character'] > span {
+  color: var(--color-danger);
   background: var(--color-danger-tint);
+}
+
+.resultStatus[data-outcome='stroke'] > span {
+  color: var(--color-warning);
+  background: var(--color-warning-tint);
+}
+
+.resultStatus[data-outcome='character'] > span::before,
+.resultStatus[data-outcome='stroke'] > span::before {
+  content: '';
+  width: 28px;
+  aspect-ratio: 1;
+  background: currentColor;
+  mask: url('/assets/figma/79ef2.svg') center / contain no-repeat;
 }
 
 .resultLegend {

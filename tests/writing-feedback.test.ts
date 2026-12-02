@@ -7,33 +7,47 @@ import type { WritingDraft } from '../src/data/writingTypes.ts'
 import { createStrokeReplay, strokeProgress } from '../src/data/strokeReplay.ts'
 import type { ReferenceStroke } from '../src/api/api.ts'
 
-test('replay pairs stored strokes with the engine matches even when the order differs', () => {
-  const references: ReferenceStroke[][] = [
-    [
-      { order: 1, role: 'cho', jamo: 'ㅂ', points: [[0, 0]] },
-      { order: 2, role: 'cho', jamo: 'ㅂ', points: [[0, 1]] },
-      { order: 3, role: 'jung', jamo: 'ㅗ', points: [[1, 1]] },
-    ],
+test('replay draws the reference in order and completes both sides before the next cell', () => {
+  const reference: ReferenceStroke[] = [
+    { order: 1, role: 'cho', jamo: 'ㅂ', points: [[0, 0]] },
+    { order: 2, role: 'cho', jamo: 'ㅂ', points: [[0, 1]] },
+    { order: 3, role: 'jung', jamo: 'ㅗ', points: [[1, 1]] },
   ]
   const ink = [
-    { image: '', written: true, strokes: Array.from({ length: 3 }, () => ({ points: [] })) },
-  ]
-  const timeline = createStrokeReplay(ink, references, {
-    cells: [
-      {
-        index: 0,
-        strokeMap: [
-          { userIndex: 0, role: 'cho', jamo: 'ㅂ', strokeNo: 2 },
-          { userIndex: 1, role: 'cho', jamo: 'ㅂ', strokeNo: 1 },
-          { userIndex: 2, jamo: null, role: null, strokeNo: null },
-        ],
-      },
+    { image: '', written: true, strokes: [{ points: [[1, 1, 0, 0.5]] }] },
+    { image: '', written: true, strokes: Array.from({ length: 4 }, () => ({ points: [] })) },
+  ] satisfies WritingDraft['cells']
+  const timeline = createStrokeReplay(ink, [reference, reference])
+  assert.deepEqual(timeline, {
+    user: [[0], [3, 4, 5, 6]],
+    answer: [
+      [0, 1, 2],
+      [3, 4, 5],
     ],
+    length: 7,
   })
-  assert.deepEqual(timeline, { user: [[0, 1, 2]], answer: [[1, 0, 3]], length: 4 })
-  assert.deepEqual(strokeProgress(timeline.user[0]!, 0.5), [0.5, 0, 0])
-  assert.deepEqual(strokeProgress(timeline.answer[0]!, 0.5), [0, 0.5, 0])
-  assert.deepEqual(createStrokeReplay(ink, references).answer, [[0, 1, 2]])
+  assert.deepEqual(strokeProgress(timeline.answer[0]!, 0.5), [0.5, 0, 0])
+  assert.deepEqual(strokeProgress(timeline.user[0]!, 2.5), [1])
+  assert.deepEqual(strokeProgress(timeline.answer[0]!, 2.5), [1, 1, 0.5])
+  assert.deepEqual(strokeProgress(timeline.answer[0]!, timeline.length), [1, 1, 1])
+
+  const aligned = createStrokeReplay(
+    ink,
+    [reference, reference],
+    [
+      { mark: 'char', targetIndex: 0 },
+      { mark: 'none', targetIndex: 1, cellIndex: 0 },
+      { mark: 'char', cellIndex: 1 },
+    ],
+  )
+  assert.deepEqual(aligned, {
+    user: [[3], [6, 7, 8, 9]],
+    answer: [
+      [0, 1, 2],
+      [3, 4, 5],
+    ],
+    length: 10,
+  })
 })
 
 test('crossing a cell boundary assigns the stroke to the majority cell and ignores outside points', () => {
@@ -63,16 +77,10 @@ test('crossing a cell boundary assigns the stroke to the majority cell and ignor
   assert.equal(assignStroke([[250, 10, 0, 0.5]], cells, 'a'), undefined)
 })
 
-test('intermediate corrections expand to an entire word and advanced summary hides cell marks', () => {
+test('intermediate results mark only the wrong syllable and advanced summary hides cell marks', () => {
   const grade = JSON.parse(
     readFileSync(new URL('./fixtures/grade_response_intermediate.json', import.meta.url), 'utf8'),
   )
-  grade.cells = grade.cells.map((cell: { index: number }) => ({
-    ...cell,
-    mark: cell.index === 1 ? 'char' : 'none',
-  }))
-  grade.words = [{ text: '보고', cellIndexes: [0, 1], correct: false }]
-  grade.alignment = []
   const draft: WritingDraft = {
     source: 'write-mid',
     stage: 'mid',
@@ -80,11 +88,12 @@ test('intermediate corrections expand to an entire word and advanced summary hid
     grade,
     cells: grade.cells.map(() => ({ image: '', written: false, strokes: [] })),
   }
-  assert.deepEqual(retryCellIndexes(draft), [0, 1])
-  assert.deepEqual(feedbackMarks(draft).slice(0, 3), ['char', 'char', 'none'])
+  assert.deepEqual(retryCellIndexes(draft), [2, 3, 4])
+  assert.deepEqual(feedbackMarks(draft), ['none', 'none', 'char', 'none', 'none'])
+  assert.deepEqual(feedbackMarks(draft, true), ['none', 'none', 'char', 'none', 'none'])
   grade.engineVersion = '0.1.0-stub'
-  assert.deepEqual(feedbackMarks(draft).slice(0, 3), ['char', 'char', 'none'])
-  assert.deepEqual(retryCellIndexes(draft), [0, 1])
+  assert.deepEqual(feedbackMarks(draft), ['none', 'none', 'char', 'none', 'none'])
+  assert.deepEqual(retryCellIndexes(draft), [2, 3, 4])
 
   const advanced = { ...draft, stage: 'pro' as const }
   assert.equal(

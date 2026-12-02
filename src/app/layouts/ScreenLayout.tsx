@@ -8,7 +8,14 @@ import { backend } from '@/api/api'
 export function ScreenLayout({ screen: requestedScreen }: { screen: ScreenName }) {
   const t = useUiText()
   const { accessToken, notice, preferences } = useSession()
-  const screen = backend && !accessToken && requestedScreen !== 'lang' ? 'login' : requestedScreen
+  const isLevelUpPreview =
+    import.meta.env.DEV &&
+    requestedScreen === 'levelup' &&
+    new URLSearchParams(window.location.search).has('levelupPreview')
+  const screen =
+    backend && !accessToken && requestedScreen !== 'lang' && !isLevelUpPreview
+      ? 'login'
+      : requestedScreen
   useEffect(() => {
     if (screen !== requestedScreen) replaceScreen(screen)
   }, [requestedScreen, screen])

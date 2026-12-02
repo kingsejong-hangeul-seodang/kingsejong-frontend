@@ -22,13 +22,21 @@ export function WritingResultScreen({ stage }: { stage?: Stage }) {
   const stub = current?.grade?.engineVersion.endsWith('-stub')
   const grade = visibleGrade(current?.grade)
   const reward = current?.reward
-  const finished = Boolean(grade?.perfect)
+  const finished = grade?.perfect === true
   const strokeCount = grade?.cells.filter((cell) => cell.mark === 'stroke').length ?? 0
-  const strokeOnly = Boolean(
-    grade?.correct && !finished && strokeCount && currentStage !== 'beginner',
-  )
+  const hasStrokeErrors = !finished && strokeCount > 0
+  const hasCharacterErrors = grade?.correct === false
+  const status = finished
+    ? 'perfect'
+    : hasCharacterErrors
+      ? 'character'
+      : hasStrokeErrors
+        ? 'stroke'
+        : null
+  const strokeOnly = status === 'stroke'
+  const personalizedFeedback =
+    grade?.sejong.source === 'llm' ? grade.sejong.subText || grade.sejong.text : undefined
   const wrongWords = grade?.words.filter((word) => !word.correct).length ?? 0
-  const showStatus = grade && (finished || currentStage !== 'beginner')
   const fromRecords = resultOrigin === 'records'
   const showCompletionActions = finished && !fromRecords
 
@@ -36,16 +44,9 @@ export function WritingResultScreen({ stage }: { stage?: Stage }) {
   if (grade && !finished) {
     if (currentStage === 'beginner') {
       const correctLetters = grade.cells.filter((cell) => cell.charCorrect).length
-      caption = [
-        t('글자 {0}개 맞음', correctLetters),
-        strokeCount ? t('· 획순 {0}곳', strokeCount) : '',
-      ]
-        .filter(Boolean)
-        .join(' ')
-    } else if (currentStage === 'mid') {
-      if (strokeOnly) caption = t('글자와 띄어쓰기는 모두 맞았어요')
-      else if (wrongWords)
-        caption = t('어절 {0}개 중 {1}개가 달라요', grade.words.length, wrongWords)
+      caption = t('글자 {0}개 맞음', correctLetters)
+    } else if (currentStage === 'mid' && wrongWords) {
+      caption = t('어절 {0}개 중 {1}개가 달라요', grade.words.length, wrongWords)
     }
   }
 
@@ -64,7 +65,7 @@ export function WritingResultScreen({ stage }: { stage?: Stage }) {
       data-node-id={
         finished
           ? '67:1868'
-          : strokeOnly
+          : strokeOnly && currentStage !== 'beginner'
             ? currentStage === 'pro'
               ? '129:861'
               : '129:802'
@@ -82,18 +83,19 @@ export function WritingResultScreen({ stage }: { stage?: Stage }) {
         <SejongMessage
           className={styles.guideMessage}
           title={
-            strokeOnly
-              ? currentStage === 'pro'
-                ? t('띄어쓰기까지 다 맞았어요!')
-                : t('글자는 다 맞았어요!')
-              : (grade?.sejong.text ?? t('쓴 글씨를 확인해 보세요'))
+            finished
+              ? grade.sejong.text
+              : strokeOnly
+                ? t('쓰는 순서가 틀렸어요')
+                : hasCharacterErrors
+                  ? t('틀린 곳이 있어요')
+                  : t('쓴 글씨를 확인해 보세요')
           }
           description={
-            strokeOnly
-              ? currentStage === 'pro'
-                ? t('쓰는 순서가 다른 글자가 있어요. 정답 보기에서 확인해 볼까요?')
-                : t('쓰는 순서가 다른 글자가 있어요. 어느 글자일까요?')
-              : (grade?.sejong.subText ?? '')
+            personalizedFeedback ??
+            (strokeOnly
+              ? t('정답 보기에서 내가 쓴 순서와 바른 획순을 비교해 보세요.')
+              : (grade?.sejong.subText ?? ''))
           }
           src={
             finished
@@ -106,34 +108,25 @@ export function WritingResultScreen({ stage }: { stage?: Stage }) {
           characterWidth={finished ? 188 : 120}
           characterHeight={finished ? 288 : 191.8}
         />
-        {showStatus && (
-          <div className={learningStyles.resultStatus} data-correct={grade.correct} role="status">
+        {status && (
+          <div className={learningStyles.resultStatus} data-outcome={status} role="status">
             <span aria-hidden="true">
-              <img
-                alt=""
-                src={
-                  finished
-                    ? '/assets/figma/de09d.svg'
-                    : grade.correct
-                      ? '/assets/figma/7ad00.svg'
-                      : '/assets/figma/79ef2.svg'
-                }
-              />
+              {finished && <img alt="" src="/assets/figma/de09d.svg" />}
             </span>
             <div>
               <p className={styles.sectionTitle}>
-                {finished ? t('다 맞았어요') : grade.correct ? t('맞았어요') : t('틀렸어요')}
+                {finished ? t('다 맞았어요') : t('이렇게 고쳐요')}
               </p>
-              {strokeOnly && (
+              {hasStrokeErrors && (
                 <p className={styles.secondaryText}>
                   {t('쓰는 순서가 다른 글자가 {0}개 있어요', strokeCount)}
                 </p>
               )}
-              {!grade.correct && (
+              {hasCharacterErrors && (
                 <p className={styles.secondaryText}>
-                  {currentStage === 'mid'
-                    ? t('빨간 상자가 다른 어절이에요')
-                    : t('글자나 띄어쓰기 중 다른 곳이 있어요')}
+                  {currentStage === 'pro'
+                    ? t('글자나 띄어쓰기 중 다른 곳이 있어요')
+                    : t('빨간 상자 — 글자가 달라요')}
                 </p>
               )}
             </div>
@@ -166,7 +159,10 @@ export function WritingResultScreen({ stage }: { stage?: Stage }) {
               <ul className={learningStyles.rewardBadges}>
                 {reward.items.map((item) => (
                   <li key={item.reason}>
-                    +{item.exp} EXP · {item.reason === 'perfect' ? t('오류 없음') : t('정답')}
+                    +{item.exp} EXP ·{' '}
+                    {item.reason === 'perfect'
+                      ? t('오류 없음')
+                      : t(currentStage === 'beginner' ? '글자 보상' : '글자·띄어쓰기 보상')}
                   </li>
                 ))}
               </ul>

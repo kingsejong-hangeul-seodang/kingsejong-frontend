@@ -64,9 +64,7 @@ export function WritingComparisonScreen({ stage }: { stage: Stage }) {
   const timeline = createStrokeReplay(
     draft?.stage === stage ? draft.cells : [],
     references,
-    grade
-      ? { cells: grade.cells, alignment: stage === 'pro' ? grade.alignment : undefined }
-      : undefined,
+    stage === 'pro' ? grade?.alignment : undefined,
   )
   const replay = useReplay(timeline.length * strokeReplayStepMs)
   const step = replay.position * timeline.length
@@ -93,7 +91,7 @@ export function WritingComparisonScreen({ stage }: { stage: Stage }) {
             shapeOnly
               ? t('모양을 조금만 다듬으면 더 반듯해져요. 파란 칸을 눌러 보세요.')
               : hasReference
-                ? t('재생하면 내가 쓴 획과 대응하는 정답 획을 함께 볼 수 있어요.')
+                ? t('한 칸씩 함께 재생해요. 정답은 바른 획순으로 보여요.')
                 : t('칸을 누르면 그 글자의 모양을 크게 비교할 수 있어요.')
           }
           src="/assets/characters/sejong-brush.webp"

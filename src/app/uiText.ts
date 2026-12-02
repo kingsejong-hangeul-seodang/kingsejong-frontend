@@ -173,7 +173,6 @@ const english: Readonly<Partial<Record<string, string>>> = {
   '글씨 비교': 'Compare writing',
   '아직 쓴 글씨가 없어요.': 'There’s no handwriting yet.',
   '내가 쓴 순서': 'Your stroke order',
-  '대응하는 정답 획': 'Matching reference strokes',
   '바른 순서': 'Correct stroke order',
   '동국체 글씨': 'Dongguk letter shape',
   '내 필기 다시 보기': 'Replay my writing',
@@ -187,8 +186,8 @@ const english: Readonly<Partial<Record<string, string>>> = {
   '위는 내가 쓴 글, 아래는 정답이에요': 'Your writing is above. The reference is below.',
   '모양을 조금만 다듬으면 더 반듯해져요. 파란 칸을 눌러 보세요.':
     'Tap a blue box for tips on improving the shape.',
-  '재생하면 내가 쓴 획과 대응하는 정답 획을 함께 볼 수 있어요.':
-    'Play to see your strokes alongside the matching reference strokes.',
+  '한 칸씩 함께 재생해요. 정답은 바른 획순으로 보여요.':
+    'Both rows play one box at a time. The reference follows the correct stroke order.',
   '칸을 누르면 그 글자의 모양을 크게 비교할 수 있어요.':
     'Select a box to compare that character up close.',
   '내가 쓴 글': 'Your writing',
@@ -200,6 +199,12 @@ const english: Readonly<Partial<Record<string, string>>> = {
   기록으로: 'Back to history',
   다음으로: 'Next',
   '글자와 띄어쓰기는 모두 맞았어요': 'The characters and spacing are correct',
+  '쓰는 순서가 틀렸어요': 'The stroke order is incorrect.',
+  '틀린 곳이 있어요': 'Some parts are incorrect.',
+  '정답 보기에서 내가 쓴 순서와 바른 획순을 비교해 보세요.':
+    'Open the reference to compare your stroke order with the correct order.',
+  '글자 보상': 'Character accuracy reward',
+  '글자·띄어쓰기 보상': 'Character and spacing accuracy reward',
   결과: 'Results',
   '띄어쓰기까지 다 맞았어요!': 'You got the spacing right, too!',
   '글자는 다 맞았어요!': 'All the characters are correct!',
