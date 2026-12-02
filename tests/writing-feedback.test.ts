@@ -77,7 +77,7 @@ test('crossing a cell boundary assigns the stroke to the majority cell and ignor
   assert.equal(assignStroke([[250, 10, 0, 0.5]], cells, 'a'), undefined)
 })
 
-test('intermediate results mark only the wrong syllable and advanced summary hides cell marks', () => {
+test('intermediate results mark only the wrong syllable and advanced summary hides character errors', () => {
   const grade = JSON.parse(
     readFileSync(new URL('./fixtures/grade_response_intermediate.json', import.meta.url), 'utf8'),
   )
@@ -104,4 +104,20 @@ test('intermediate results mark only the wrong syllable and advanced summary hid
 
   grade.engineVersion = 'local-demo-stub'
   assert.deepEqual(retryCellIndexes(draft), [])
+})
+
+test('results highlight only the stroke error when letters and spacing are correct', () => {
+  const grade = JSON.parse(
+    readFileSync(new URL('./fixtures/grade_response_beginner.json', import.meta.url), 'utf8'),
+  )
+  const draft: WritingDraft = {
+    source: 'write-beginner',
+    stage: 'beginner',
+    target: '바다',
+    grade,
+    cells: grade.cells.map(() => ({ image: '', written: false, strokes: [] })),
+  }
+  for (const stage of ['beginner', 'mid', 'pro'] as const) {
+    assert.deepEqual(feedbackMarks({ ...draft, stage }), ['none', 'stroke'])
+  }
 })

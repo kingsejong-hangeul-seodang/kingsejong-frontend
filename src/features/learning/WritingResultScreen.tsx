@@ -100,7 +100,7 @@ export function WritingResultScreen({ stage }: { stage?: Stage }) {
           src={
             finished
               ? '/assets/figma/04d6d.png'
-              : grade && !grade.correct
+              : status
                 ? '/assets/figma/319f2.png'
                 : '/assets/figma/742ae.png'
           }
