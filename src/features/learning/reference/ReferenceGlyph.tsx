@@ -1,5 +1,4 @@
 import { useUiText } from '@/app/useUiText'
-import { useReference } from './reference'
 import { useGuideFont } from './guideFont'
 import type { ReferenceStroke } from '@/api/api'
 export function ReferenceGlyph({
@@ -20,10 +19,8 @@ export function ReferenceGlyph({
   progressByStroke?: readonly number[] | undefined
 }) {
   const t = useUiText()
-  const { data } = useReference()
   const font = useGuideFont()
-  const selected = referenceStrokes ?? data?.characters[char]
-  const strokes = selected?.length ? selected : undefined
+  const strokes = referenceStrokes?.length ? referenceStrokes : undefined
   if (char === ' ') return null
   if (!strokes && font.data && font.data.bounds[char])
     return (

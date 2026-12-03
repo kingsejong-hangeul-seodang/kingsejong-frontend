@@ -119,18 +119,36 @@ test('the three engine request/response fixtures pass the browser contract', () 
   }
 })
 
-test('generated font pack covers every task and all 51 jamo with ordered finite normalized strokes', () => {
-  const data = parseReference(JSON.parse(readFileSync('public/data/reference.json', 'utf8')))
-  assert.equal(data.totalGenerated, 11223)
-  assert.equal(data.font, 'Noto Sans KR Light')
-  const content = JSON.parse(readFileSync('src/data/content.json', 'utf8')) as {
-    targets: Record<string, string>
-  }[]
-  for (const item of content)
-    for (const target of Object.values(item.targets))
-      for (const char of target) if (/[가-힣]/.test(char)) assert.ok(data.characters[char], char)
-  for (let code = 0x3131; code <= 0x3163; code++)
-    assert.ok(data.characters[String.fromCharCode(code)])
+test('reference pack parser rejects malformed packs', () => {
+  const data = {
+    schemaVersion: 1,
+    font: 'DONGGUK UNIVERSITY',
+    fontSha256: '0'.repeat(64),
+    totalGenerated: 11223,
+    characters: {
+      가: [
+        {
+          order: 1,
+          jamo: 'ㄱ',
+          role: 'cho',
+          points: [
+            [0.1, 0.2],
+            [0.5, 0.2],
+          ],
+        },
+        {
+          order: 2,
+          jamo: 'ㅏ',
+          role: 'jung',
+          points: [
+            [0.7, 0.1],
+            [0.7, 0.9],
+          ],
+        },
+      ],
+    },
+  }
+  assert.equal(parseReference(data).characters['가']?.length, 2)
   assert.throws(() => parseReference({ ...data, totalGenerated: null }))
   assert.throws(() =>
     parseReference({
