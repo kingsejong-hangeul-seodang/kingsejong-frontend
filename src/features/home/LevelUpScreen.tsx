@@ -40,6 +40,7 @@ export default function LevelUpScreen() {
       ? (reward?.level.exp ?? preferences.exp)
       : levels[previewLevel - 1]!.exp
 
+  const fromResult = previewLevel === undefined && Boolean(reward)
   function acknowledge() {
     if (previewLevel === undefined && draft?.reward?.leveledUp)
       saveDraft({ ...draft, reward: { ...draft.reward, leveledUp: false } })
@@ -107,11 +108,13 @@ export default function LevelUpScreen() {
             className={styles.primaryAction}
             onClick={() => {
               acknowledge()
-              if (previewLevel === undefined) goNext()
+              // 제출 결과에서 넘어왔으면 그 결과로 돌아가 정답을 보거나 다시 쓸 수 있게 한다
+              if (fromResult) window.history.back()
+              else if (previewLevel === undefined) goNext()
               else navigate('home')
             }}
           >
-            {previewLevel === undefined ? label : t('홈으로')}
+            {fromResult ? t('돌아가기') : previewLevel === undefined ? label : t('홈으로')}
           </Button>
         </div>
       </div>
