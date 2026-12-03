@@ -1,3 +1,4 @@
+import { useEffect } from 'react'
 import { useUiText } from '@/app/useUiText'
 import { useNextContent } from './hooks/useNextContent'
 import { SejongMessage } from '@/components/SejongMessage'
@@ -22,6 +23,11 @@ export function WritingResultScreen({ stage }: { stage?: Stage }) {
   const stub = current?.grade?.engineVersion.endsWith('-stub')
   const grade = visibleGrade(current?.grade)
   const reward = current?.reward
+  // 방금 제출해서 레벨이 올랐으면 레벨 업 화면을 바로 띄운다 (본 뒤에는 leveledUp 을 꺼서 다시 안 뜸)
+  const showLevelUp = Boolean(grade && reward?.leveledUp && resultOrigin === null)
+  useEffect(() => {
+    if (showLevelUp) navigate('levelup')
+  }, [showLevelUp])
   const finished = grade?.perfect === true
   const strokeCount = grade?.cells.filter((cell) => cell.mark === 'stroke').length ?? 0
   const hasStrokeErrors = !finished && strokeCount > 0

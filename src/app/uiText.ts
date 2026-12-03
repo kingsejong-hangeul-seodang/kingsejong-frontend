@@ -78,6 +78,7 @@ const english: Readonly<Partial<Record<string, string>>> = {
   고수: 'Hard',
   '난이도 선택': 'Choose difficulty',
   '내 킹세종 보기': 'View my King Sejong',
+  돌아가기: 'Go back',
   '제출한 글씨. 오류가 있는 획은 빨간색입니다.':
     'Your submitted writing. Incorrect strokes are red.',
   '아직 제출한 글씨가 없어요. 먼저 글씨를 써 주세요.': 'Write and submit something to see it here.',
